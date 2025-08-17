@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Happymac Club隐私政策，详细说明我们如何收集、使用和保护用户数据，包括Cookie政策、第三方服务使用说明及用户权利。了解我们的数据处理实践和隐私保护措施。">
+    <title data-i18n="privacy_title">隐私政策 - Happymac Club | 用户数据保护与Cookie使用说明</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3161/3161537.png">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --background: #f9fafb;
+            --background-card: #ffffff;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        ul {
+            margin-bottom: 16px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .last-updated {
+            font-style: italic;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            height: 70px; /* 确保固定高度 */
+            display: flex;
+            align-items: center; /* 垂直居中 */
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* 垂直居中 */
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 100%; /* 占满导航栏高度 */
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 32px;
+            margin-right: 12px;
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            gap: 25px;
+            height: 100%; /* 占满容器高度 */
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-item {
+            height: 100%; /* 占满列表高度 */
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            margin-bottom: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            color: #555;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            height: 32px; /* 固定高度 */
+        }
+
+        .nav-link:hover {
+            color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+
+        .nav-link.active {
+            color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+
+        /* 汉堡菜单样式 */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--text-color);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .nav-container {
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            .nav-list {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                gap: 0;
+                height: 0;
+                overflow: hidden;
+                transition: height 0.3s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+
+            .nav-list.active {
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 12px 15px;
+                font-size: 16px;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .hamburger-menu {
+                display: flex !important; /* 强制显示 */
+                position: relative;
+                z-index: 1010; /* 确保高于其他元素 */
+                margin-left: auto;
+            }
+
+            .hamburger-menu.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .hamburger-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger-menu.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            /* 在移动端隐藏导航列表中的语言切换按钮 */
+            .nav-list .lang-switch {
+                display: none !important; /* 确保一定隐藏 */
+            }
+            
+            /* 调整语言切换按钮位置 */
+            .nav-container > .lang-switch {
+                display: flex !important; /* 使用!important确保显示 */
+                position: absolute;
+                right: 60px;
+                z-index: 1001;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            
+            .lang-btn {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .hamburger-menu {
+                display: none;
+            }
+
+            /* 在桌面端隐藏导航容器中的语言切换按钮 */
+            .nav-container > .lang-switch {
+                display: none;
+            }
+
+            /* 在桌面端显示导航列表中的语言切换按钮 */
+            .nav-list .lang-switch {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 60px;
+            }
+
+            .nav-bar {
+                height: 60px;
+            }
+
+            .nav-list {
+                top: 60px;
+            }
+
+            .container {
+                margin-top: 10px;
+                padding: 15px;
+            }
+
+            .button-container {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .action-btn {
+                width: 100%;
+                text-align: center;
+                padding: 12px 20px;
+                display: block;
+            }
+        }
+
+        /* 语言切换器样式 */
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            height: 100%;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px; /* 与nav-link相同的高度 */
+            padding: 0 12px;
+            border: none;
+            background: none;
+            color: #555;
+            cursor: pointer;
+            font-size: 16px;
+            min-width: 45px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            color: #2196F3;
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+
+        .nav-list li {
+            margin-bottom: 0;
+        }
+
+        /* 默认隐藏导航容器中的语言切换按钮 */
+        .nav-container > .lang-switch {
+            display: none;
+        }
+    </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TWCCXCVNT7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TWCCXCVNT7');
+</script>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3161/3161537.png" alt="HappyMac">
+                Happymac Club
+            </a>
+            <!-- 添加这个语言切换按钮组 -->
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="zh-CN">中文</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <!-- 汉堡菜单按钮 -->
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-i18n="nav_home">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#games" class="nav-link" data-i18n="nav_games">游戏专区</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#tools" class="nav-link" data-i18n="nav_tools">工具下载</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link" data-i18n="nav_about">关于我们</a>
+                </li>
+                <li class="nav-item lang-switch">
+                    <button class="lang-btn" data-lang="zh-CN">中文</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 data-i18n="privacy_heading">隐私政策</h1>
+        <p class="last-updated" data-i18n="last_updated">最后更新日期：2024年5月10日</p>
+
+        <p data-i18n="privacy_intro">感谢您访问Happymac
+            Club网站。我们非常重视您的隐私，并致力于保护您的个人信息。本隐私政策旨在向您说明我们如何收集、使用、披露和保护通过本网站收集的信息，以及您在使用我们网站时享有的权利。</p>
+
+        <h2 data-i18n="info_collect_heading">我们收集的信息</h2>
+        <p data-i18n="info_collect_desc">Happymac Club是一个展示型网站，我们<strong>不会</strong>主动收集用户的个人信息，例如：</p>
+        <ul>
+            <li data-i18n="info_collect_name">姓名</li>
+            <li data-i18n="info_collect_contact">联系方式（除非您主动联系我们）</li>
+            <li data-i18n="info_collect_email">电子邮件地址（除非您主动联系我们）</li>
+            <li data-i18n="info_collect_payment">支付信息</li>
+        </ul>
+
+        <h2 data-i18n="auto_collect_heading">自动收集的信息</h2>
+        <p data-i18n="auto_collect_desc">当您浏览我们的网站时，我们的服务器可能会自动记录由您的浏览器提供的标准数据，包括：</p>
+        <ul>
+            <li data-i18n="auto_collect_ip">您设备的互联网协议(IP)地址</li>
+            <li data-i18n="auto_collect_browser">浏览器类型和版本</li>
+            <li data-i18n="auto_collect_pages">访问的页面</li>
+            <li data-i18n="auto_collect_time">访问时间和日期</li>
+            <li data-i18n="auto_collect_duration">在每个页面上花费的时间</li>
+            <li data-i18n="auto_collect_referrer">引荐网址</li>
+            <li data-i18n="auto_collect_device">设备信息</li>
+        </ul>
+        <p data-i18n="auto_collect_usage">这些信息用于分析网站流量和改善用户体验，不会用于识别个人身份。</p>
+
+        <h2 data-i18n="cookie_heading">Cookie的使用</h2>
+        <p data-i18n="cookie_desc">
+            我们的网站使用Cookie来增强您的浏览体验。Cookie是存储在您计算机上的小文件，用于记录您的偏好设置和提高网站功能。您可以通过浏览器设置选择禁用Cookie，但这可能会影响部分网站功能。</p>
+
+        <p data-i18n="cookie_types">我们使用以下类型的Cookie：</p>
+        <ul>
+            <li data-i18n="cookie_necessary"><strong>必要Cookie</strong>：使网站的基本功能正常工作</li>
+            <li data-i18n="cookie_preference"><strong>偏好Cookie</strong>：记住您的设置以提供增强的个性化功能</li>
+            <li data-i18n="cookie_statistics"><strong>统计Cookie</strong>：帮助我们了解访问者如何与网站互动</li>
+            <li data-i18n="cookie_marketing"><strong>营销Cookie</strong>：用于跟踪访问者跨网站的活动</li>
+        </ul>
+
+        <h2 data-i18n="adsense_heading">Google AdSense和广告</h2>
+        <p data-i18n="adsense_desc">我们的网站使用Google AdSense服务展示广告。Google
+            AdSense使用Cookie在我们的网站上投放广告。这些Cookie可能会收集有关您访问我们网站以及其他网站的信息，包括：</p>
+        <ul>
+            <li data-i18n="adsense_ip">IP地址</li>
+            <li data-i18n="adsense_browser">浏览器类型</li>
+            <li data-i18n="adsense_time">访问时间和日期</li>
+            <li data-i18n="adsense_activity">浏览活动</li>
+            <li data-i18n="adsense_device">设备信息</li>
+        </ul>
+
+        <p data-i18n="adsense_personalized">Google会使用这些信息向您提供基于兴趣的相关广告。您可以通过访问<a
+                href="https://www.google.com/settings/ads" target="_blank">Google广告设置</a>选择退出Google的个性化广告。</p>
+
+        <p data-i18n="adsense_optout">此外，您可以通过访问<a href="http://www.aboutads.info/choices/" target="_blank">Digital
+                Advertising Alliance</a>的选择退出页面，或<a href="http://www.youronlinechoices.eu/" target="_blank">European
+                Interactive Digital Advertising Alliance</a>网站（如果您位于欧盟），退出其他第三方供应商的Cookie的使用。</p>
+
+        <h2 data-i18n="thirdparty_heading">第三方服务</h2>
+        <p data-i18n="thirdparty_desc">我们的网站使用以下第三方服务：</p>
+        <ul>
+            <li data-i18n="thirdparty_tencent"><strong>腾讯云CloudBase</strong>：用于图片存储与展示</li>
+            <li data-i18n="thirdparty_analytics"><strong>Google Analytics</strong>：用于分析网站访问数据</li>
+            <li data-i18n="thirdparty_adsense"><strong>Google AdSense</strong>：用于投放广告</li>
+        </ul>
+        <p data-i18n="thirdparty_policy">这些服务可能会收集与您相关的数据，我们建议您查阅它们各自的隐私政策以了解他们如何处理您的数据：</p>
+        <ul>
+            <li data-i18n="thirdparty_tencent_link"><a href="https://intl.cloud.tencent.com/document/product/301/17345"
+                    target="_blank">腾讯云隐私政策</a></li>
+            <li data-i18n="thirdparty_google_link"><a href="https://policies.google.com/privacy"
+                    target="_blank">Google隐私政策</a></li>
+        </ul>
+
+        <h2 data-i18n="data_retention_heading">数据保留</h2>
+        <p data-i18n="data_retention_desc">我们会在必要的时间内保留您的数据，以实现本隐私政策中描述的目的。匿名的使用统计数据可能会被保留更长时间，用于分析和改进我们的服务。</p>
+
+        <h2 data-i18n="your_rights_heading">您的权利</h2>
+        <p data-i18n="your_rights_desc">根据适用的数据保护法，您可能拥有以下权利：</p>
+        <ul>
+            <li data-i18n="right_access"><strong>访问权</strong>：有权了解我们是否处理有关您的个人数据</li>
+            <li data-i18n="right_rectification"><strong>更正权</strong>：有权要求更正不准确的个人数据</li>
+            <li data-i18n="right_erasure"><strong>删除权</strong>：在某些情况下，有权要求删除您的个人数据</li>
+            <li data-i18n="right_restriction"><strong>限制处理权</strong>：在某些情况下，有权限制我们处理您的个人数据</li>
+            <li data-i18n="right_portability"><strong>数据可携权</strong>：有权以结构化、常用和机器可读的格式接收您的个人数据</li>
+            <li data-i18n="right_objection"><strong>反对权</strong>：有权反对我们处理您的个人数据</li>
+        </ul>
+        <p data-i18n="your_rights_contact">如果您希望行使任何这些权利，请通过下方提供的联系信息与我们联系。</p>
+
+        <h2 data-i18n="security_heading">信息安全</h2>
+        <p data-i18n="security_desc">我们采取适当的技术和组织措施来保护您的信息免受未经授权的访问、使用或披露。但请注意，互联网传输并非完全安全，我们无法保证通过网络传输的数据的绝对安全性。</p>
+
+        <h2 data-i18n="external_links_heading">外部链接</h2>
+        <p data-i18n="external_links_desc">我们的网站可能包含指向第三方网站的链接。请注意，我们对这些网站的内容和隐私政策不负责任。我们建议您在离开我们的网站后阅读您访问的每个网站的隐私声明。
+        </p>
+
+        <h2 data-i18n="children_privacy_heading">儿童隐私</h2>
+        <p data-i18n="children_privacy_desc">
+            我们的网站不针对13岁以下的儿童。我们不会故意收集13岁以下儿童的个人信息。如果您是父母或监护人，并且您认为您的孩子向我们提供了个人信息，请联系我们，我们将尽快从我们的记录中删除此类信息。</p>
+
+        <h2 data-i18n="legal_compliance_heading">法律合规</h2>
+        <p data-i18n="legal_compliance_desc">我们的隐私实践符合相关的数据保护法规。对于中国用户，我们遵守《中华人民共和国网络安全法》和相关法规的要求。</p>
+
+        <h2 data-i18n="changes_heading">本政策的变更</h2>
+        <p data-i18n="changes_desc">
+            我们可能会不时更新本隐私政策。任何重大更改都将在本页面上发布，并在页面顶部更新"最后更新日期"。对于重大变更，我们可能会通过在网站上发布通知来提醒您。我们建议您定期查看本政策，以了解我们如何保护您的信息。</p>
+
+        <h2 data-i18n="contact_us_heading">联系我们</h2>
+        <p data-i18n="contact_us_desc">如果您对本隐私政策有任何疑问、意见或请求，请通过以下方式联系我们：</p>
+        <p data-i18n="contact_us_email">电子邮件：<a href="mailto:2790751195@qq.com">2790751195@qq.com</a></p>
+        <p data-i18n="contact_us_response">我们会在收到您的请求后的合理时间内回复您。</p>
+
+        <div class="footer">
+            <p><a href="index.html" data-i18n="return_home">返回首页</a></p>
+        </div>
+    </div>
+
+    <script>
+        // 汉堡菜单点击事件
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const navList = document.querySelector('.nav-list');
+
+            hamburgerMenu.addEventListener('click', function () {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+
+            // 点击导航链接后关闭菜单
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    hamburgerMenu.classList.remove('active');
+                    navList.classList.remove('active');
+                });
+            });
+
+            // 国际化功能
+            const translations = {
+                'zh-CN': {
+                    'nav_home': '首页',
+                    'nav_games': '游戏专区',
+                    'nav_tools': '工具下载',
+                    'nav_about': '关于我们',
+                    'privacy_title': '隐私政策 - Happymac Club | 用户数据保护与Cookie使用说明',
+                    'privacy_heading': '隐私政策',
+                    'last_updated': '最后更新日期：2024年5月10日',
+                    'privacy_intro': '感谢您访问Happymac Club网站。我们非常重视您的隐私，并致力于保护您的个人信息。本隐私政策旨在向您说明我们如何收集、使用、披露和保护通过本网站收集的信息，以及您在使用我们网站时享有的权利。',
+                    'info_collect_heading': '我们收集的信息',
+                    'info_collect_desc': 'Happymac Club是一个展示型网站，我们<strong>不会</strong>主动收集用户的个人信息，例如：',
+                    'info_collect_name': '姓名',
+                    'info_collect_contact': '联系方式（除非您主动联系我们）',
+                    'info_collect_email': '电子邮件地址（除非您主动联系我们）',
+                    'info_collect_payment': '支付信息',
+                    'auto_collect_heading': '自动收集的信息',
+                    'auto_collect_desc': '当您浏览我们的网站时，我们的服务器可能会自动记录由您的浏览器提供的标准数据，包括：',
+                    'auto_collect_ip': '您设备的互联网协议(IP)地址',
+                    'auto_collect_browser': '浏览器类型和版本',
+                    'auto_collect_pages': '访问的页面',
+                    'auto_collect_time': '访问时间和日期',
+                    'auto_collect_duration': '在每个页面上花费的时间',
+                    'auto_collect_referrer': '引荐网址',
+                    'auto_collect_device': '设备信息',
+                    'auto_collect_usage': '这些信息用于分析网站流量和改善用户体验，不会用于识别个人身份。',
+                    'cookie_heading': 'Cookie的使用',
+                    'cookie_desc': '我们的网站使用Cookie来增强您的浏览体验。Cookie是存储在您计算机上的小文件，用于记录您的偏好设置和提高网站功能。您可以通过浏览器设置选择禁用Cookie，但这可能会影响部分网站功能。',
+                    'cookie_types': '我们使用以下类型的Cookie：',
+                    'cookie_necessary': '<strong>必要Cookie</strong>：使网站的基本功能正常工作',
+                    'cookie_preference': '<strong>偏好Cookie</strong>：记住您的设置以提供增强的个性化功能',
+                    'cookie_statistics': '<strong>统计Cookie</strong>：帮助我们了解访问者如何与网站互动',
+                    'cookie_marketing': '<strong>营销Cookie</strong>：用于跟踪访问者跨网站的活动',
+                    'return_home': '返回首页',
+                    'adsense_heading': 'Google AdSense和广告',
+                    'adsense_desc': '我们的网站使用Google AdSense服务展示广告。Google AdSense使用Cookie在我们的网站上投放广告。这些Cookie可能会收集有关您访问我们网站以及其他网站的信息，包括：',
+                    'adsense_ip': 'IP地址',
+                    'adsense_browser': '浏览器类型',
+                    'adsense_time': '访问时间和日期',
+                    'adsense_activity': '浏览活动',
+                    'adsense_device': '设备信息',
+                    'adsense_personalized': 'Google会使用这些信息向您提供基于兴趣的相关广告。您可以通过访问<a href="https://www.google.com/settings/ads" target="_blank">Google广告设置</a>选择退出Google的个性化广告。',
+                    'adsense_optout': '此外，您可以通过访问<a href="http://www.aboutads.info/choices/" target="_blank">Digital Advertising Alliance</a>的选择退出页面，或<a href="http://www.youronlinechoices.eu/" target="_blank">European Interactive Digital Advertising Alliance</a>网站（如果您位于欧盟），退出其他第三方供应商的Cookie的使用。',
+                    'thirdparty_heading': '第三方服务',
+                    'thirdparty_desc': '我们的网站使用以下第三方服务：',
+                    'thirdparty_tencent': '<strong>腾讯云CloudBase</strong>：用于图片存储与展示',
+                    'thirdparty_analytics': '<strong>Google Analytics</strong>：用于分析网站访问数据',
+                    'thirdparty_adsense': '<strong>Google AdSense</strong>：用于投放广告',
+                    'thirdparty_policy': '这些服务可能会收集与您相关的数据，我们建议您查阅它们各自的隐私政策以了解他们如何处理您的数据：',
+                    'thirdparty_tencent_link': '<a href="https://intl.cloud.tencent.com/document/product/301/17345" target="_blank">腾讯云隐私政策</a>',
+                    'thirdparty_google_link': '<a href="https://policies.google.com/privacy" target="_blank">Google隐私政策</a>',
+                    'data_retention_heading': '数据保留',
+                    'data_retention_desc': '我们会在必要的时间内保留您的数据，以实现本隐私政策中描述的目的。匿名的使用统计数据可能会被保留更长时间，用于分析和改进我们的服务。',
+                    'your_rights_heading': '您的权利',
+                    'your_rights_desc': '根据适用的数据保护法，您可能拥有以下权利：',
+                    'right_access': '<strong>访问权</strong>：有权了解我们是否处理有关您的个人数据',
+                    'right_rectification': '<strong>更正权</strong>：有权要求更正不准确的个人数据',
+                    'right_erasure': '<strong>删除权</strong>：在某些情况下，有权要求删除您的个人数据',
+                    'right_restriction': '<strong>限制处理权</strong>：在某些情况下，有权限制我们处理您的个人数据',
+                    'right_portability': '<strong>数据可携权</strong>：有权以结构化、常用和机器可读的格式接收您的个人数据',
+                    'right_objection': '<strong>反对权</strong>：有权反对我们处理您的个人数据',
+                    'your_rights_contact': '如果您希望行使任何这些权利，请通过下方提供的联系信息与我们联系。',
+                    'security_heading': '信息安全',
+                    'security_desc': '我们采取适当的技术和组织措施来保护您的信息免受未经授权的访问、使用或披露。但请注意，互联网传输并非完全安全，我们无法保证通过网络传输的数据的绝对安全性。',
+                    'external_links_heading': '外部链接',
+                    'external_links_desc': '我们的网站可能包含指向第三方网站的链接。请注意，我们对这些网站的内容和隐私政策不负责任。我们建议您在离开我们的网站后阅读您访问的每个网站的隐私声明。',
+                    'children_privacy_heading': '儿童隐私',
+                    'children_privacy_desc': '我们的网站不针对13岁以下的儿童。我们不会故意收集13岁以下儿童的个人信息。如果您是父母或监护人，并且您认为您的孩子向我们提供了个人信息，请联系我们，我们将尽快从我们的记录中删除此类信息。',
+                    'legal_compliance_heading': '法律合规',
+                    'legal_compliance_desc': '我们的隐私实践符合相关的数据保护法规。对于中国用户，我们遵守《中华人民共和国网络安全法》和相关法规的要求。',
+                    'changes_heading': '本政策的变更',
+                    'changes_desc': '我们可能会不时更新本隐私政策。任何重大更改都将在本页面上发布，并在页面顶部更新"最后更新日期"。对于重大变更，我们可能会通过在网站上发布通知来提醒您。我们建议您定期查看本政策，以了解我们如何保护您的信息。',
+                    'contact_us_heading': '联系我们',
+                    'contact_us_desc': '如果您对本隐私政策有任何疑问、意见或请求，请通过以下方式联系我们：',
+                    'contact_us_email': '电子邮件：<a href="mailto:2790751195@qq.com">2790751195@qq.com</a>',
+                    'contact_us_response': '我们会在收到您的请求后的合理时间内回复您。'
+                },
+                'en': {
+                    'nav_home': 'Home',
+                    'nav_games': 'Games',
+                    'nav_tools': 'Tools',
+                    'nav_about': 'About Us',
+                    'privacy_title': 'Privacy Policy - Happymac Club | User Data Protection & Cookie Usage',
+                    'privacy_heading': 'Privacy Policy',
+                    'last_updated': 'Last updated: May 10, 2024',
+                    'privacy_intro': 'Thank you for visiting the Happymac Club website. We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard information collected through our website, as well as your rights when using our services.',
+                    'info_collect_heading': 'Information We Collect',
+                    'info_collect_desc': 'Happymac Club is a showcase website, and we <strong>do not</strong> actively collect personal information from users, such as:',
+                    'info_collect_name': 'Name',
+                    'info_collect_contact': 'Contact information (unless you contact us)',
+                    'info_collect_email': 'Email address (unless you contact us)',
+                    'info_collect_payment': 'Payment information',
+                    'auto_collect_heading': 'Automatically Collected Information',
+                    'auto_collect_desc': 'When you browse our website, our servers may automatically record standard data provided by your browser, including:',
+                    'auto_collect_ip': 'Your device\'s Internet Protocol (IP) address',
+                    'auto_collect_browser': 'Browser type and version',
+                    'auto_collect_pages': 'Pages visited',
+                    'auto_collect_time': 'Time and date of access',
+                    'auto_collect_duration': 'Time spent on each page',
+                    'auto_collect_referrer': 'Referring website',
+                    'auto_collect_device': 'Device information',
+                    'auto_collect_usage': 'This information is used to analyze website traffic and improve user experience, not to identify individuals.',
+                    'cookie_heading': 'Use of Cookies',
+                    'cookie_desc': 'Our website uses cookies to enhance your browsing experience. Cookies are small files stored on your computer used to record your preferences and improve website functionality. You can choose to disable cookies through your browser settings, but this may affect some website features.',
+                    'cookie_types': 'We use the following types of cookies:',
+                    'cookie_necessary': '<strong>Necessary Cookies</strong>: Enable the website\'s basic functionality',
+                    'cookie_preference': '<strong>Preference Cookies</strong>: Remember your settings to provide enhanced personalization',
+                    'cookie_statistics': '<strong>Statistics Cookies</strong>: Help us understand how visitors interact with the website',
+                    'cookie_marketing': '<strong>Marketing Cookies</strong>: Used to track visitors across websites',
+                    'return_home': 'Return to Homepage',
+                    'adsense_heading': 'Google AdSense and Advertising',
+                    'adsense_desc': 'Our website uses Google AdSense service to display advertisements. Google AdSense uses cookies to serve ads on our website. These cookies may collect information about your visits to our site and other websites, including:',
+                    'adsense_ip': 'IP address',
+                    'adsense_browser': 'Browser type',
+                    'adsense_time': 'Time and date of access',
+                    'adsense_activity': 'Browsing activity',
+                    'adsense_device': 'Device information',
+                    'adsense_personalized': 'Google will use this information to provide interest-based relevant advertisements. You can opt out of Google\'s personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank">Google Ads Settings</a>.',
+                    'adsense_optout': 'Additionally, you can opt out of the use of cookies by third-party vendors by visiting the <a href="http://www.aboutads.info/choices/" target="_blank">Digital Advertising Alliance</a> opt-out page or the <a href="http://www.youronlinechoices.eu/" target="_blank">European Interactive Digital Advertising Alliance</a> website (if you are located in the EU).',
+                    'thirdparty_heading': 'Third-Party Services',
+                    'thirdparty_desc': 'Our website uses the following third-party services:',
+                    'thirdparty_tencent': '<strong>Tencent Cloud CloudBase</strong>: Used for image storage and display',
+                    'thirdparty_analytics': '<strong>Google Analytics</strong>: Used to analyze website traffic data',
+                    'thirdparty_adsense': '<strong>Google AdSense</strong>: Used for displaying advertisements',
+                    'thirdparty_policy': 'These services may collect data related to you. We recommend that you review their respective privacy policies to understand how they handle your data:',
+                    'thirdparty_tencent_link': '<a href="https://intl.cloud.tencent.com/document/product/301/17345" target="_blank">Tencent Cloud Privacy Policy</a>',
+                    'thirdparty_google_link': '<a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>',
+                    'data_retention_heading': 'Data Retention',
+                    'data_retention_desc': 'We will retain your data for as long as necessary to fulfill the purposes described in this Privacy Policy. Anonymous usage statistics may be retained for longer periods for analysis and service improvement.',
+                    'your_rights_heading': 'Your Rights',
+                    'your_rights_desc': 'According to applicable data protection laws, you may have the following rights:',
+                    'right_access': '<strong>Right of Access</strong>: The right to know if we are processing personal data concerning you',
+                    'right_rectification': '<strong>Right to Rectification</strong>: The right to request correction of inaccurate personal data',
+                    'right_erasure': '<strong>Right to Erasure</strong>: In certain circumstances, the right to request deletion of your personal data',
+                    'right_restriction': '<strong>Right to Restriction of Processing</strong>: In certain circumstances, the right to restrict our processing of your personal data',
+                    'right_portability': '<strong>Right to Data Portability</strong>: The right to receive your personal data in a structured, commonly used, and machine-readable format',
+                    'right_objection': '<strong>Right to Object</strong>: The right to object to our processing of your personal data',
+                    'your_rights_contact': 'If you wish to exercise any of these rights, please contact us using the contact information provided below.',
+                    'security_heading': 'Information Security',
+                    'security_desc': 'We take appropriate technical and organizational measures to protect your information from unauthorized access, use, or disclosure. However, please note that internet transmissions are not completely secure, and we cannot guarantee the absolute security of data transmitted over the network.',
+                    'external_links_heading': 'External Links',
+                    'external_links_desc': 'Our website may contain links to third-party websites. Please note that we are not responsible for the content and privacy policies of these websites. We recommend that you read the privacy statements of each website you visit after leaving our site.',
+                    'children_privacy_heading': 'Children\'s Privacy',
+                    'children_privacy_desc': 'Our website is not directed at children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us, and we will promptly remove such information from our records.',
+                    'legal_compliance_heading': 'Legal Compliance',
+                    'legal_compliance_desc': 'Our privacy practices comply with relevant data protection regulations. For users in China, we comply with the requirements of the Cybersecurity Law of the People\'s Republic of China and related regulations.',
+                    'changes_heading': 'Changes to This Policy',
+                    'changes_desc': 'We may update this Privacy Policy from time to time. Any significant changes will be posted on this page, with the "Last updated" date at the top of the page updated. For major changes, we may notify you by posting a notice on the website. We recommend that you review this policy regularly to understand how we protect your information.',
+                    'contact_us_heading': 'Contact Us',
+                    'contact_us_desc': 'If you have any questions, comments, or requests regarding this Privacy Policy, please contact us at:',
+                    'contact_us_email': 'Email: <a href="mailto:2790751195@qq.com">2790751195@qq.com</a>',
+                    'contact_us_response': 'We will respond to your request within a reasonable time after receiving it.'
+                }
+            };
+
+            // 获取用户语言偏好
+            function getUserLanguage() {
+                // 首先从localStorage检查
+                const savedLang = localStorage.getItem('preferred_language');
+                if (savedLang) return savedLang;
+
+                // 然后检查浏览器设置
+                const browserLang = navigator.language || navigator.userLanguage;
+                return browserLang.startsWith('zh') ? 'zh-CN' : 'en';
+            }
+
+            // 设置语言
+            function setLanguage(lang) {
+                const elements = document.querySelectorAll('[data-i18n]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[lang] && translations[lang][key]) {
+                        if (el.tagName === 'META') {
+                            el.setAttribute('content', translations[lang][key]);
+                        } else if (el.tagName === 'TITLE') {
+                            el.textContent = translations[lang][key];
+                        } else {
+                            el.innerHTML = translations[lang][key];
+                        }
+                    }
+                });
+
+                // 更新语言按钮状态
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    if (btn.getAttribute('data-lang') === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                // 更新HTML lang属性
+                document.documentElement.lang = lang;
+
+                // 保存用户选择
+                localStorage.setItem('preferred_language', lang);
+            }
+
+            // 初始化语言
+            const currentLang = getUserLanguage();
+            setLanguage(currentLang);
+
+            // 语言切换按钮事件
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const lang = this.getAttribute('data-lang');
+                    setLanguage(lang);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
